@@ -1,0 +1,76 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install Build Tools
+        run: |
+          if [ ! -d "$ANDROID_HOME/build-tools/36.0.0" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
+          fi
+      - name: Prepare signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ github.event_name != 'pull_request' && secrets.KEYSTORE_BASE64 || '' }}
+          KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.KEYSTORE_PASSWORD || '' }}
+        run: |
+          key="$RUNNER_TEMP/release.p12"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$key"
+            echo "name=Flux-apk" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Signing secrets are not set. Signing with a temporary test key. Do not release these APKs."
+            export TEMP_PASSWORD="$(openssl rand -hex 24)"
+            echo "::add-mask::$TEMP_PASSWORD"
+            keytool -genkeypair -keystore "$key" -storetype PKCS12 -storepass:env TEMP_PASSWORD \
+              -alias flux -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Temporary test key"
+            echo "$TEMP_PASSWORD" > "$RUNNER_TEMP/temp-password"
+            echo "name=Flux-apk-TEST-KEY" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and sign
+        shell: pwsh
+        env:
+          KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.KEYSTORE_PASSWORD || '' }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $key = "$env:RUNNER_TEMP/release.p12"
+          $temp = "$env:RUNNER_TEMP/temp-password"
+          $env:FLUX_SIGN = if (Test-Path $temp) { (Get-Content $temp -Raw).Trim() } else { $env:KEYSTORE_PASSWORD }
+          ./tools/fetch.ps1 -AarDir ../archives
+          ./gradlew assembleRelease -Pengine --stacktrace
+          ./tools/package.ps1 -Keystore $key -OutputDir ../dist -AarDir ../archives
+          ./gradlew assembleRelease --stacktrace
+          ./tools/package.ps1 -Keystore $key -OutputDir ../dist -Light
+          javac -encoding UTF-8 -d build/verify light/EnginePackage.java tools/VerifyEngine.java
+          java -cp build/verify dev.fluxwave.browser.VerifyEngine ../archives ../dist ../dist/Flux-2.2.2.apk
+          New-Item -ItemType Directory -Force build/dist | Out-Null
+          Copy-Item ../dist/*.apk build/dist/
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12" "$RUNNER_TEMP/temp-password"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.key.outputs.name }}
+          path: build/dist/*.apk
+          if-no-files-found: error
