@@ -1,0 +1,35 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/><uses-feature android:name="android.hardware.microphone" android:required="false"/>
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/><queries><package android:name="com.google.android.apps.bard"/><package android:name="com.kokoschka.michael.weather"/><package android:name="com.android.chrome"/><intent><action android:name="org.adw.launcher.THEMES"/></intent><intent><action android:name="com.novalauncher.THEME"/></intent><intent><action android:name="com.gau.go.launcherex.theme"/></intent><package android:name="com.google.ar.lens"/><package android:name="com.google.android.googlequicksearchbox"/></queries>
+<application android:label="Flux" android:theme="@style/Theme" android:icon="@mipmap/ic" android:allowBackup="false" android:usesCleartextTraffic="true" android:hardwareAccelerated="true" android:enableOnBackInvokedCallback="true">
+<activity android:name=".Main" android:theme="@style/FluxLaunch" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize" android:exported="true" android:launchMode="singleTask" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode">
+<intent-filter android:label="Search with Flux"><action android:name="android.intent.action.PROCESS_TEXT"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter></activity><provider android:name=".Upgrade" android:authorities="dev.fluxwave.browser.upgrade" android:exported="false" android:grantUriPermissions="true"/>
+<activity android:name=".QuickPage" android:exported="true" android:excludeFromRecents="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:taskAffinity="" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode">
+<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="http"/><data android:scheme="https"/></intent-filter>
+</activity>
+<activity android:name=".Private" android:launchMode="singleTask" android:exported="false" android:process=":private" android:taskAffinity="dev.fluxwave.browser.private" android:excludeFromRecents="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode" android:windowSoftInputMode="adjustResize"/>
+<activity-alias android:name=".IconFlux" android:enabled="true" android:exported="true" android:icon="@mipmap/ic" android:targetActivity=".Main"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".IconIce" android:enabled="false" android:exported="true" android:icon="@mipmap/alt1" android:targetActivity=".Main"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".IconEmber" android:enabled="false" android:exported="true" android:icon="@mipmap/alt2" android:targetActivity=".Main"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".IconMono" android:enabled="false" android:exported="true" android:icon="@mipmap/alt3" android:targetActivity=".Main"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".IconDynamic" android:enabled="false" android:exported="true" android:icon="@mipmap/dynamic" android:targetActivity=".Main"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity android:name=".Second" android:process=":second" android:exported="false" android:launchMode="singleTask" android:taskAffinity="dev.fluxwave.browser.second" android:supportsPictureInPicture="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"/>
+<activity android:name=".Third" android:process=":third" android:exported="false" android:launchMode="singleTask" android:taskAffinity="dev.fluxwave.browser.third" android:supportsPictureInPicture="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"/>
+<activity android:name=".Profiles$Fourth" android:process=":fourth" android:exported="false" android:launchMode="singleTask" android:taskAffinity="dev.fluxwave.browser.fourth" android:supportsPictureInPicture="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"/>
+<activity android:name=".Profiles$Fifth" android:process=":fifth" android:exported="false" android:launchMode="singleTask" android:taskAffinity="dev.fluxwave.browser.fifth" android:supportsPictureInPicture="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"/>
+<receiver android:name=".Widget" android:exported="false" android:label="Flux Search"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/></receiver>
+</application></manifest>
+
+
+
+

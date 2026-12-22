@@ -1,0 +1,7 @@
+<resources>
+<style name="Theme" parent="android:style/Theme.Material.NoActionBar">
+ <item name="android:fontFamily">sans</item><item name="android:windowBackground">#1e2021</item>
+ <item name="android:colorAccent">#c1c7ce</item><item name="android:windowNoTitle">true</item>
+</style>
+<color name="coal">#1e2021</color>
+</resources>

@@ -1,0 +1,5 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/flux_launch">
+<target android:name="wave0" android:animation="@animator/flux_wave0"/>
+<target android:name="wave1" android:animation="@animator/flux_wave1"/>
+<target android:name="wave2" android:animation="@animator/flux_wave2"/>
+</animated-vector>

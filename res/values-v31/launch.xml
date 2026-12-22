@@ -1,0 +1,5 @@
+<resources><style name="FluxLaunch" parent="@style/Theme">
+<item name="android:windowSplashScreenBackground">@color/flux_surface</item>
+<item name="android:windowSplashScreenAnimatedIcon">@drawable/flux_start</item>
+<item name="android:windowSplashScreenAnimationDuration">199</item>
+</style></resources>

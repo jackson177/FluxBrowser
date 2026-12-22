@@ -1,0 +1,7 @@
+<resources>
+<color name="flux_surface">#14171C</color>
+<color name="flux_icon">#253A57</color>
+<color name="flux_wave0">#A9CBFF</color>
+<color name="flux_wave1">#80DCDA</color>
+<color name="flux_wave2">#C1C5FF</color>
+</resources>

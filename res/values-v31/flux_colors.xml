@@ -1,0 +1,7 @@
+<resources>
+<color name="flux_surface">@android:color/system_neutral1_50</color>
+<color name="flux_icon">@android:color/system_accent1_100</color>
+<color name="flux_wave0">@android:color/system_accent1_800</color>
+<color name="flux_wave1">@android:color/system_accent2_700</color>
+<color name="flux_wave2">@android:color/system_accent1_700</color>
+</resources>

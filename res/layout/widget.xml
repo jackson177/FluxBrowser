@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_bg" android:orientation="horizontal" android:gravity="center_vertical" android:padding="7dp">
+<TextView android:id="@+id/search" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingLeft="14dp" android:textColor="#F2F4FF" android:text="Search Flux" android:textSize="17sp" />
+<ImageView android:id="@+id/qr" android:layout_width="48dp" android:layout_height="match_parent" android:padding="11dp" android:tint="#D9E6FF" android:src="@drawable/s_qr_code_scanner" android:contentDescription="Scan QR"/>
+<ImageView android:id="@+id/ai" android:layout_width="48dp" android:layout_height="match_parent" android:padding="11dp" android:tint="#D9E6FF" android:src="@drawable/s_auto_awesome" android:contentDescription="AI Mode"/>
+</LinearLayout>

@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "ublock-origin",
+    "id": "uBlock0@raymondhill.net",
+    "creator": "Raymond Hill",
+    "name": "uBlock Origin"
+  },
+  {
+    "slug": "adguard-adblocker",
+    "id": "adguardadblocker@adguard.com",
+    "creator": "Adguard Software Ltd",
+    "name": "AdGuard AdBlocker"
+  },
+  {
+    "slug": "adblock-plus",
+    "id": "{d10d0bf8-f5b5-c8b4-a8b2-2b9879e08c5d}",
+    "creator": "Adblock Plus",
+    "name": "Adblock Plus"
+  },
+  {
+    "slug": "ghostery",
+    "id": "firefox@ghostery.com",
+    "creator": "Ghostery",
+    "name": "Ghostery – Privacy Ad Blocker"
+  },
+  {
+    "slug": "ublock-origin-lite",
+    "id": "uBOLiteRedux@raymondhill.net",
+    "creator": "Raymond Hill",
+    "name": "uBlock Origin Lite"
+  },
+  {
+    "slug": "privacy-badger17",
+    "id": "jid1-MnnxcxisBPnSXQ@jetpack",
+    "creator": "EFF Technologists",
+    "name": "Privacy Badger"
+  },
+  {
+    "slug": "clearurls",
+    "id": "{74145f27-f039-47ce-a470-a662b129930a}",
+    "creator": "Kevin",
+    "name": "ClearURLs"
+  },
+  {
+    "slug": "decentraleyes",
+    "id": "jid1-BoFifL9Vbdl2zQ@jetpack",
+    "creator": "Thomas Rientjes",
+    "name": "Decentraleyes"
+  },
+  {
+    "slug": "noscript",
+    "id": "{73a6fe31-595d-460b-a920-fcc0f8843232}",
+    "creator": "Giorgio Maone",
+    "name": "NoScript Security Suite"
+  },
+  {
+    "slug": "localcdn-fork-of-decentraleyes",
+    "id": "{b86e4813-687a-43e6-ab65-0bde4ab75758}",
+    "creator": "nobody",
+    "name": "LocalCDN"
+  },
+  {
+    "slug": "cookie-autodelete",
+    "id": "CookieAutoDelete@kennydo.com",
+    "creator": "CAD Team",
+    "name": "Cookie AutoDelete"
+  },
+  {
+    "slug": "consent-o-matic",
+    "id": "gdpr@cavi.au.dk",
+    "creator": "CAVI - Aarhus University",
+    "name": "Consent-O-Matic"
+  },
+  {
+    "slug": "istilldontcareaboutcookies",
+    "id": "idcac-pub@guus.ninja",
+    "creator": "Guus",
+    "name": "I still don't care about cookies"
+  },
+  {
+    "slug": "darkreader",
+    "id": "addon@darkreader.org",
+    "creator": "Dark Reader Ltd",
+    "name": "Dark Reader"
+  },
+  {
+    "slug": "sponsorblock",
+    "id": "sponsorBlocker@ajay.app",
+    "creator": "Ajay (SponsorBlock)",
+    "name": "SponsorBlock - Skip Sponsorships on YouTube"
+  },
+  {
+    "slug": "video-background-play-fix",
+    "id": "video-bg-play@timdream.org",
+    "creator": "JanH",
+    "name": "Video Background Play Fix"
+  },
+  {
+    "slug": "youtube-high-definition",
+    "id": "{7b1bf0b6-a1b9-42b0-b75d-252036438bdc}",
+    "creator": "Baris Derin",
+    "name": "YouTube High Definition"
+  },
+  {
+    "slug": "dearrow",
+    "id": "deArrow@ajay.app",
+    "creator": "Ajay (SponsorBlock)",
+    "name": "DeArrow - Better Titles and Thumbnails on YouTube"
+  },
+  {
+    "slug": "leechblock-ng",
+    "id": "leechblockng@proginosko.com",
+    "creator": "James Anderson",
+    "name": "LeechBlock NG"
+  },
+  {
+    "slug": "dark-background-light-text",
+    "id": "jid1-QoFqdK4qzUfGWQ@jetpack",
+    "creator": "Mikhail Khvoinitsky",
+    "name": "Dark Background and Light Text"
+  }
+]

@@ -1,0 +1,473 @@
+esp.1	La Liga	esp.1	League	36406D
+96	Alavés	esp.1	ALA	0000ff
+93	Athletic Club	esp.1	ATH	C8142F
+1068	Atlético Madrid	esp.1	ATM	ca3624
+83	FC Barcelona	esp.1	BAR	990000
+85	Celta Vigo	esp.1	CEL	6cace4
+90	Deportivo	esp.1	DEP	3366CC
+3751	Elche	esp.1	ELC	288A00
+88	Espanyol	esp.1	ESP	3366CC
+2922	Getafe	esp.1	GET	0000ff
+1538	Levante	esp.1	LEV	C8142F
+99	Málaga	esp.1	MCF	b9e8f0
+97	Osasuna	esp.1	OSA	cd0000
+87	Racing Santander	esp.1	RAC	ffffff
+101	Rayo Vallecano	esp.1	RAY	ffffff
+244	Real Betis	esp.1	BET	288A00
+86	Real Madrid	esp.1	RMA	ffffff
+89	Real Sociedad	esp.1	RSO	3366CC
+243	Sevilla	esp.1	SEV	ffffff
+94	Valencia	esp.1	VAL	ffffff
+102	Villarreal	esp.1	VIL	ffff00
+eng.1	Premier League	eng.1	League	36406D
+349	AFC Bournemouth	eng.1	BOU	f42727
+359	Arsenal	eng.1	ARS	e20520
+362	Aston Villa	eng.1	AVL	660e36
+337	Brentford	eng.1	BRE	f42727
+331	Brighton & Hove Albion	eng.1	BHA	0606fa
+363	Chelsea	eng.1	CHE	144992
+388	Coventry City	eng.1	COV	87cced
+384	Crystal Palace	eng.1	CRY	0202fb
+368	Everton	eng.1	EVE	0606fa
+370	Fulham	eng.1	FUL	ffffff
+306	Hull City	eng.1	HUL	f28800
+373	Ipswich Town	eng.1	IPS	0000fa
+357	Leeds United	eng.1	LEE	ffffff
+364	Liverpool	eng.1	LIV	d11317
+382	Manchester City	eng.1	MNC	99c5ea
+360	Manchester United	eng.1	MAN	da020e
+361	Newcastle United	eng.1	NEW	000000
+393	Nottingham Forest	eng.1	NFO	c8102e
+366	Sunderland	eng.1	SUN	EB172B
+367	Tottenham Hotspur	eng.1	TOT	ffffff
+ita.1	Serie A	ita.1	League	36406D
+103	AC Milan	ita.1	MIL	e4002b
+104	AS Roma	ita.1	ROMA	990a2c
+105	Atalanta	ita.1	ATA	1157bf
+107	Bologna	ita.1	BOL	04043d
+2925	Cagliari	ita.1	CAG	282846
+2572	Como	ita.1	COMO	4169E1
+109	Fiorentina	ita.1	FIO	4c1d84
+4057	Frosinone	ita.1	FRO	FACF08
+3263	Genoa	ita.1	GEN	08305d
+110	Internazionale	ita.1	INT	00239c
+111	Juventus	ita.1	JUV	000000
+112	Lazio	ita.1	LAZ	74bde7
+113	Lecce	ita.1	LEC	FCED0B
+4007	Monza	ita.1	MON	C8142F
+114	Napoli	ita.1	NAP	0677d2
+115	Parma	ita.1	PAR	19161D
+3997	Sassuolo	ita.1	SAS	0fa653
+239	Torino	ita.1	TOR	9f0000
+118	Udinese	ita.1	UDI	19161D
+17530	Venezia	ita.1	VEN	000000
+ger.1	Bundesliga	ger.1	League	36406D
+598	1. FC Union Berlin	ger.1	FCU	DA0308
+131	Bayer Leverkusen	ger.1	B04	DA0308
+132	Bayern Munich	ger.1	MUN	dc052d
+124	Borussia Dortmund	ger.1	DOR	ffee00
+268	Borussia Mönchengladbach	ger.1	BMG	ffffff
+125	Eintracht Frankfurt	ger.1	SGE	ffffff
+3841	FC Augsburg	ger.1	FCA	ffffff
+122	FC Cologne	ger.1	KOE	ffffff
+127	Hamburg SV	ger.1	HSV	1a26af
+2950	Mainz	ger.1	M05	DA0308
+11420	RB Leipzig	ger.1	RBL	ffffff
+126	SC Freiburg	ger.1	SCF	DA0308
+3307	SC Paderborn 07	ger.1	SCP	0000dd
+10388	SV Elversberg	ger.1	ELV	000000
+133	Schalke 04	ger.1	S04	0000dd
+7911	TSG Hoffenheim	ger.1	TSG	003399
+134	VfB Stuttgart	ger.1	VFB	ffffff
+137	Werder Bremen	ger.1	SVW	03915c
+fra.1	Ligue 1	fra.1	League	36406D
+172	AJ Auxerre	fra.1	AUX	ffffff
+174	AS Monaco	fra.1	MON	E91514
+7868	Angers	fra.1	ANG	1a1a1a
+6997	Brest	fra.1	BRE	ef2f24
+3236	Le Havre AC	fra.1	HAC	011F68
+2697	Le Mans	fra.1	MNS	d62b11
+175	Lens	fra.1	RCL	E91514
+166	Lille	fra.1	LILL	c2051b
+273	Lorient	fra.1	LOR	f46100
+167	Lyon	fra.1	LYON	ffffff
+176	Marseille	fra.1	OLM	ffffff
+2502	Nice	fra.1	NICE	ef2f24
+6851	Paris FC	fra.1	PAR	000000
+160	Paris Saint-Germain	fra.1	PSG	011F68
+169	Stade Rennais	fra.1	REN	ef2f24
+180	Strasbourg	fra.1	STR	0000bf
+179	Toulouse	fra.1	TOU	560080
+170	Troyes	fra.1	TRY	0000bf
+ksa.1	Saudi Pro League	ksa.1	League	36406D
+21833	Abha	ksa.1	ABH	AED6F1
+8346	Al Ahli	ksa.1	AHL	078543
+131746	Al Diriyah	ksa.1	DIR	000000
+8363	Al Ettifaq	ksa.1	ETT	00b32c
+21446	Al Faisaly	ksa.1	ALF	70111C
+13033	Al Fateh	ksa.1	FAT	26ba09
+21827	Al Fayha	ksa.1	FAY	fa8228
+21964	Al Hazem	ksa.1	HAZ	ffd700
+929	Al Hilal	ksa.1	HIL	1c31ce
+2276	Al Ittihad	ksa.1	ITT	ffff00
+21829	Al Khaleej	ksa.1	KHA	196F3D
+22028	Al Kholood	ksa.1	KHO	008000
+817	Al Nassr	ksa.1	NSR	f7f316
+22022	Al Qadsiah	ksa.1	QAD	ffd700
+21965	Al Riyadh	ksa.1	RIY	000000
+793	Al Shabab	ksa.1	SHA	FFAC1C
+18459	Al Taawoun	ksa.1	TAA	eef209
+130899	Neom SC	ksa.1	NEOM	259EEE
+ned.1	Dutch Eredivisie	ned.1	League	36406D
+2726	ADO Den Haag	ned.1	ADO	307B64
+140	AZ Alkmaar	ned.1	AZ	ef2f24
+139	Ajax Amsterdam	ned.1	AJA	DF1B27
+2566	Excelsior	ned.1	EXC	000000
+145	FC Groningen	ned.1	GRO	ffffff
+152	FC Twente	ned.1	TWE	F31522
+153	FC Utrecht	ned.1	UTR	F31522
+142	Feyenoord Rotterdam	ned.1	FEY	ef2f24
+143	Fortuna Sittard	ned.1	FOR	FCEE33
+3706	Go Ahead Eagles	ned.1	GAE	F80017
+146	Heerenveen	ned.1	HEE	003eff
+147	NEC Nijmegen	ned.1	NEC	ef2f24
+2565	PEC Zwolle	ned.1	PEC	0000d4
+148	PSV Eindhoven	ned.1	PSV	ef2f24
+3736	SC Cambuur	ned.1	CAM	FCEE33
+151	Sparta Rotterdam	ned.1	SPA	F31522
+3735	Telstar	ned.1	TEL	C60000
+156	Willem II	ned.1	WIL	1a316b
+por.1	Portuguese Primeira Liga	por.1	League	36406D
+21607	Académico de Viseu	por.1	ACV	000000
+21613	Alverca	por.1	ALV	0047AB
+15784	Arouca	por.1	FCA	ffea01
+1929	Benfica	por.1	SLB	ca281d
+2994	Braga	por.1	SCB	de1f26
+3472	C.D. Nacional	por.1	CDN	000000
+21581	Casa Pia	por.1	CPAC	000000
+12216	Estoril	por.1	EPF	ffea01
+21610	Estrela	por.1	EST	3B8132
+12698	FC Famalicao	por.1	FCF	FFFFFF
+437	FC Porto	por.1	FCP	0000dd
+3699	Gil Vicente	por.1	GVFC	de1f26
+552	Maritimo	por.1	MAR	008222
+3696	Moreirense	por.1	MFC	288A00
+3822	Rio Ave	por.1	RAFC	3b8649
+12215	Santa Clara	por.1	CDSC	C60000
+2250	Sporting CP	por.1	SCP	008127
+5309	Vitória de Guimaraes	por.1	VSC	ffffff
+tur.1	Turkish Super Lig	tur.1	League	36406D
+9078	Alanyaspor	tur.1	ALA	000000
+132335	Amed SFK	tur.1	AMED	000000
+1895	Besiktas	tur.1	BES	ffffff
+7656	Caykur Rizespor	tur.1	CAY	000000
+19267	Erzurum BB	tur.1	ERZ	000000
+20729	Eyupspor	tur.1	EYU	000000
+436	Fenerbahce	tur.1	FEN	ffff00
+432	Galatasaray	tur.1	GAL	aa0031
+20070	Gaziantep FK	tur.1	GAZ	000000
+996	Genclerbirligi	tur.1	GEN	000000
+789	Goztepe	tur.1	GOZ	000000
+7914	Istanbul Basaksehir	tur.1	IBFK	ff6600
+6870	Kasimpasa	tur.1	KAS	000000
+995	Kocaelispor	tur.1	KOC	000000
+7648	Konyaspor	tur.1	KNY	288A00
+11429	Samsunspor	tur.1	SAM	000000
+997	Trabzonspor	tur.1	TRAB	5699eb
+132334	Çorum FK	tur.1	COR	000000
+usa.1	MLS	usa.1	League	36406D
+18418	Atlanta United FC	usa.1	ATL	9d2235
+20906	Austin FC	usa.1	ATX	00b140
+9720	CF Montréal	usa.1	MTL	003da6
+21300	Charlotte FC	usa.1	CLT	0085ca
+182	Chicago Fire FC	usa.1	CHI	7ccdef
+184	Colorado Rapids	usa.1	COL	8a2432
+183	Columbus Crew	usa.1	CLB	000000
+193	D.C. United	usa.1	DC	000000
+18267	FC Cincinnati	usa.1	CIN	003087
+185	FC Dallas	usa.1	DAL	c6093b
+6077	Houston Dynamo FC	usa.1	HOU	ff6b00
+20232	Inter Miami CF	usa.1	MIA	231f20
+187	LA Galaxy	usa.1	LA	00235d
+18966	LAFC	usa.1	LAFC	000000
+17362	Minnesota United FC	usa.1	MIN	000000
+18986	Nashville SC	usa.1	NSH	ece83a
+189	New England Revolution	usa.1	NE	022166
+17606	New York City FC	usa.1	NYC	9fd2ff
+12011	Orlando City SC	usa.1	ORL	60269e
+10739	Philadelphia Union	usa.1	PHI	051f31
+9723	Portland Timbers	usa.1	POR	2c5234
+4771	Real Salt Lake	usa.1	RSL	a32035
+190	Red Bull New York	usa.1	RBNY	ba0c2f
+22529	San Diego FC	usa.1	SD	697a7C
+191	San Jose Earthquakes	usa.1	SJ	003da6
+9726	Seattle Sounders FC	usa.1	SEA	2dc84d
+186	Sporting Kansas City	usa.1	SKC	a7c6ed
+21812	St. Louis CITY SC	usa.1	STL	ec1458
+7318	Toronto FC	usa.1	TOR	aa182c
+9727	Vancouver Whitecaps	usa.1	VAN	ffffff
+arg.1	Argentine Liga Profesional de Fútbol	arg.1	League	36406D
+9739	Aldosivi	arg.1	ALDO	288A00
+3	Argentinos Juniors	arg.1	ARGJ	C60000
+9785	Atlético Tucumán	arg.1	CAT	0093EC
+235	Banfield	arg.1	BAN	288A00
+10060	Barracas Central	arg.1	BAR	000000
+4	Belgrano (Córdoba)	arg.1	BEL	0060f0
+5	Boca Juniors	arg.1	CABJ	fcb000
+11989	Central Córdoba (Santiago del Estero)	arg.1	CTR	000000
+8950	Defensa y Justicia	arg.1	DYJ	ffff00
+17702	Deportivo Riestra	arg.1	RIE	212121
+8	Estudiantes de La Plata	arg.1	EST	C60000
+19685	Estudiantes de Río Cuarto	arg.1	AAE	008bd0
+11972	Gimnasia (Mendoza)	arg.1	GMZ	000000
+9	Gimnasia La Plata	arg.1	GLP	288A00
+10	Huracán	arg.1	HUR	C60000
+11	Independiente	arg.1	IND	C60000
+9744	Independiente Rivadavia	arg.1	RIV	000061
+2975	Instituto (Córdoba)	arg.1	IACC	C60000
+12	Lanús	arg.1	LAN	9f0000
+14	Newell's Old Boys	arg.1	NOB	000000
+7764	Platense	arg.1	PLA	000000
+15	Racing Club	arg.1	RAC	409fff
+16	River Plate	arg.1	RIV	C60000
+17	Rosario Central	arg.1	ROS	ffff00
+18	San Lorenzo	arg.1	SLO	0060f0
+10158	Sarmiento (Junín)	arg.1	SARM	288A00
+19	Talleres (Córdoba)	arg.1	TALL	000000
+7767	Tigre	arg.1	TIG	C60000
+20	Unión (Santa Fe)	arg.1	USF	C60000
+21	Vélez Sarsfield	arg.1	VEL	0070b0
+bra.1	Brazilian Serie A	bra.1	League	36406D
+3458	Athletico-PR	bra.1	CAP	D80518
+7632	Atlético-MG	bra.1	CAM	000000
+9967	Bahia	bra.1	BAH	C60000
+6086	Botafogo	bra.1	BOT	000000
+9318	Chapecoense	bra.1	CHA	417505
+874	Corinthians	bra.1	COR	000000
+3456	Coritiba	bra.1	CFC	417505
+2022	Cruzeiro	bra.1	CRU	0093EC
+819	Flamengo	bra.1	FLA	C60000
+3445	Fluminense	bra.1	FLU	7E0202
+6273	Grêmio	bra.1	GRE	0093EC
+1936	Internacional	bra.1	INT	C60000
+9169	Mirassol	bra.1	MIR	FEDC00
+2029	Palmeiras	bra.1	PAL	417505
+6079	Red Bull Bragantino	bra.1	BRA	000000
+4936	Remo	bra.1	REMO	265891
+2674	Santos	bra.1	SAN	000000
+2026	São Paulo	bra.1	SAO	C60000
+3454	Vasco da Gama	bra.1	VAS	000000
+3457	Vitória	bra.1	VIT	C6101C
+bel.1	Belgian Pro League	bel.1	League	36406D
+441	Anderlecht	bel.1	AND	695196
+17544	Antwerp	bel.1	ANT	C60000
+3610	Cercle Brugge KSV	bel.1	CBK	048a28
+570	Club Brugge	bel.1	BRU	0081ff
+3611	KAA Gent	bel.1	GENT	0000ff
+5786	KV Kortrijk	bel.1	KVK	ff0000
+7879	KV Mechelen	bel.1	KVM	ff0000
+606	KVC Westerlo	bel.1	KVCW	005bd2
+22269	Lommel SK	bel.1	LOM	2d8322
+5579	OH Leuven	bel.1	OHL	048a28
+131235	RAAL La Louvière	bel.1	RLL	287F45
+938	Racing Genk	bel.1	GENK	0000ff
+3616	Royal Charleroi SC	bel.1	CHA	000000
+936	Sint-Truidense	bel.1	STVV	f8ea2c
+559	Standard Liege	bel.1	STL	cc272e
+5807	Union St.-Gilloise	bel.1	USG	FCEE33
+13450	Waasland-Beveren	bel.1	WAA	f2ff00
+4691	Zulte-Waregem	bel.1	ZUL	ff0000
+sco.1	Scottish Premiership	sco.1	League	36406D
+263	Aberdeen	sco.1	ABE	C8142F
+256	Celtic	sco.1	CEL	009921
+261	Dundee	sco.1	DUN	000040
+264	Dundee United	sco.1	DUN	FF621A
+254	Falkirk	sco.1	FALK	000099
+262	Heart of Midlothian	sco.1	HOM	8E003B
+258	Hibernian	sco.1	HIBS	009f00
+260	Kilmarnock	sco.1	KIL	0046ff
+266	Motherwell	sco.1	MOT	F7AA25
+257	Rangers	sco.1	RAN	0046ff
+267	St Johnstone	sco.1	STJ	0046ff
+250	St Mirren	sco.1	STM	000000
+mex.1	Mexican Liga BBVA MX	mex.1	League	36406D
+227	América	mex.1	AME	ffff91
+226	Atlante	mex.1	ATL	022789
+216	Atlas	mex.1	ATS	EF0107
+15720	Atlético de San Luis	mex.1	ASL	EF0107
+218	Cruz Azul	mex.1	CAZ	0000ff
+17851	FC Juárez	mex.1	JUA	89f442
+219	Guadalajara	mex.1	GDL	EF0107
+228	León	mex.1	LEO	008000
+220	Monterrey	mex.1	MTY	001C58
+229	Necaxa	mex.1	NCX	EF0107
+234	Pachuca	mex.1	PAC	001C58
+231	Puebla	mex.1	PUE	ffffff
+233	Pumas UNAM	mex.1	UNAM	ffffff
+222	Querétaro	mex.1	QRO	212121
+225	Santos	mex.1	SAN	15926d
+232	Tigres UANL	mex.1	UANL	ffd011
+10125	Tijuana	mex.1	TIJ	EF0107
+223	Toluca	mex.1	TOL	EF0107
+eng.2	English League Championship	eng.2	League	36406D
+392	Birmingham City	eng.2	BIR	0000fa
+365	Blackburn Rovers	eng.2	BLK	0000fa
+358	Bolton Wanderers	eng.2	BOL	ffffff
+333	Bristol City	eng.2	BRC	f42727
+379	Burnley	eng.2	BUR	6C1D45
+347	Cardiff City	eng.2	CAR	0000fa
+372	Charlton Athletic	eng.2	CHA	C8142F
+374	Derby County	eng.2	DER	ffffff
+314	Lincoln City	eng.2	LCN	C8142F
+369	Middlesbrough	eng.2	MID	f42727
+391	Millwall	eng.2	MIL	091453
+381	Norwich City	eng.2	NOR	ffff00
+385	Portsmouth	eng.2	POR	0000fa
+394	Preston North End	eng.2	PNE	ffffff
+334	Queens Park Rangers	eng.2	QPR	0000d4
+398	Sheffield United	eng.2	SHU	f42727
+376	Southampton	eng.2	SOU	ED1A3B
+336	Stoke City	eng.2	STK	f42727
+318	Swansea City	eng.2	SWA	ffffff
+395	Watford	eng.2	WAT	ffff00
+383	West Bromwich Albion	eng.2	WBA	091453
+371	West Ham United	eng.2	WHU	7c2c3b
+380	Wolverhampton Wanderers	eng.2	WOL	fdb913
+352	Wrexham	eng.2	WXM	C8142F
+esp.2	La Liga 2	esp.2	League	36406D
+2737	Albacete	esp.2	ALB	BC0814
+6832	Almería	esp.2	ALM	C8142F
+12597	Burgos	esp.2	BUR	000000
+11487	CD Sabadell	esp.2	CDS	000000
+4438	Castellón	esp.2	CAS	000000
+5404	Ceuta	esp.2	CEU	000000
+3842	Cádiz	esp.2	CAD	ffff00
+8447	Córdoba	esp.2	COR	288A00
+3752	Eibar	esp.2	EIB	c00000
+7320	Eldense	esp.2	ELD	000000
+20179	FC Andorra	esp.2	AND	000000
+9812	Girona	esp.2	GIR	C60000
+3747	Granada	esp.2	GRA	C8142F
+98	Las Palmas	esp.2	LPA	ffff00
+17534	Leganés	esp.2	LEG	6cace4
+84	Mallorca	esp.2	MLL	C8142F
+131858	RC Celta Fortuna	esp.2	CEL	6cace4
+92	Real Oviedo	esp.2	OVI	e23627
+20983	Real Sociedad II	esp.2	RSO2	000000
+95	Real Valladolid	esp.2	VLL	7a2d9d
+3788	Sporting Gijón	esp.2	RSG	C8142F
+245	Tenerife	esp.2	TEN	008bc4
+uefa.champions	UEFA Champions League	uefa.champions	League	36406D
+887	AEK Athens	uefa.champions	AEK	ffff00
+2980	Bodo/Glimt	uefa.champions	BODO	FCEE33
+4411	LASK Linz	uefa.champions	LAS	ffffff
+21922	Sabah FK	uefa.champions	SAB	000000
+493	Shakhtar Donetsk	uefa.champions	SHK	ff5900
+494	Slavia Prague	uefa.champions	SLP	dc1f26
+521	Slovan Bratislava	uefa.champions	SLB	81c0ff
+510	Viking FK	uefa.champions	VFK	000080
+uefa.europa	UEFA Europa League	uefa.europa	League	36406D
+20024	Ararat-Armenia	uefa.europa	ARA	000000
+597	Dinamo Zagreb	uefa.europa	DZG	0000bb
+622	Ferencvaros	uefa.europa	FER	239B56
+13083	Hapoel Be'er	uefa.europa	HBE	fd0000
+11505	Jagiellonia Bialystok	uefa.europa	JAG	FFED00
+2990	Lech Poznan	uefa.europa	LECH	004B92
+490	Levski Sofia	uefa.europa	LEV	6182cf
+987	Lillestrom	uefa.europa	LSK	e8e337
+3362	NK Celje	uefa.europa	NKC	000099
+1010	OFI Crete	uefa.europa	OFI	FFFFFF
+435	Olympiacos	uefa.europa	OLY	d01729
+617	Omonia Nicosia	uefa.europa	OMON	025719
+2790	RB Salzburg	uefa.europa	SLZ	d82c3a
+3746	SK Sturm Graz	uefa.europa	STG	ffffff
+433	Sparta Prague	uefa.europa	SPP	791b29
+21615	Torreense	uefa.europa	TOR	950025
+11706	Viktoria Plzen	uefa.europa	PLZ	0000dd
+esp.copa_del_rey	Copa del Rey	esp.copa_del_rey	League	36406D
+18334	AE Prat	esp.copa_del_rey	AEP	000000
+21299	Aguilas	esp.copa_del_rey	AGU	000000
+131463	Alcalá	esp.copa_del_rey	ALC	000000
+6827	Alcoyano	esp.copa_del_rey	ALC	000000
+12587	Amorebieta	esp.copa_del_rey	AMO	000000
+20776	Anaitasuna	esp.copa_del_rey	ANA	000000
+9449	Antequera CF	esp.copa_del_rey	ANT	000000
+22080	Arosa	esp.copa_del_rey	ARO	000000
+14263	Atlético Baleares	esp.copa_del_rey	BAL	000000
+131403	Atlético Calatayud	esp.copa_del_rey	CAL	000000
+131419	Atlético Melilla	esp.copa_del_rey	MEL	000000
+21717	Atlético Paso	esp.copa_del_rey	PASO	000000
+133832	Atlético Pinatarense	esp.copa_del_rey	APN	000000
+131465	Atlético Tordesillas	esp.copa_del_rey	TORD	000000
+133833	Atlético Unión Güímar	esp.copa_del_rey	AUG	000000
+133847	Auriense Cented Academy	esp.copa_del_rey	ACA	000000
+5535	Badajoz	esp.copa_del_rey	BDJ	000000
+5421	Barakaldo	esp.copa_del_rey	BAR	000000
+19288	CD Artistico Navalcarnero	esp.copa_del_rey	NAV	000000
+22372	CD Baztán	esp.copa_del_rey	BAZ	000000
+22432	CD Cuarte	esp.copa_del_rey	CUA	000000
+22430	CD Extremadura	esp.copa_del_rey	EXT	000000
+17888	CD Laredo	esp.copa_del_rey	LAR	000000
+22437	CD Minera	esp.copa_del_rey	MIN	000000
+133835	CD Pamplona	esp.copa_del_rey	CDP	000000
+133836	CD San José	esp.copa_del_rey	CSJ	000000
+133837	CD Tarancon	esp.copa_del_rey	CDT	000000
+133838	CD Tedeón	esp.copa_del_rey	TED	000000
+12585	CD Tudelano	esp.copa_del_rey	TUD	000000
+17569	CD Varea	esp.copa_del_rey	VAR	000000
+21290	CE Europa	esp.copa_del_rey	CEE	000000
+133839	CF Calamocha	esp.copa_del_rey	CF 	000000
+133840	CF San Rafael	esp.copa_del_rey	CFSR	000000
+133841	CP Talayuela	esp.copa_del_rey	CPT	000000
+21291	CS Puertollano	esp.copa_del_rey	CSP	000000
+133851	Ceuta 6 de Junio	esp.copa_del_rey	C6J	000000
+131466	Cieza	esp.copa_del_rey	CIE	000000
+133834	Ciudad De Lucena	esp.copa_del_rey	CDL	000000
+4475	Conquense	esp.copa_del_rey	CON	000000
+20821	Coria	esp.copa_del_rey	COR	000000
+8961	Coruxo	esp.copa_del_rey	COR	000000
+22084	Covadonga	esp.copa_del_rey	COV	000000
+10629	Cultural Leonesa	esp.copa_del_rey	CLE	000000
+9141	Don Benito	esp.copa_del_rey	DON	000000
+5419	FC Cartagena	esp.copa_del_rey	CAR	000000
+6825	Gimnastica Segoviana	esp.copa_del_rey	GSCF	000000
+17570	Gimnástica Torrelavega	esp.copa_del_rey	TOR	000000
+6858	Guijuelo	esp.copa_del_rey	GUI	007E00
+5413	Huesca	esp.copa_del_rey	HUE	000099
+20824	Llanera	esp.copa_del_rey	LLA	000000
+21713	Manacor	esp.copa_del_rey	MNC	000000
+21722	Manresa	esp.copa_del_rey	MNR	000000
+131412	Maracena	esp.copa_del_rey	MAR	000000
+22043	Mijas Las Lagunas	esp.copa_del_rey	MLL	000000
+4515	Mirandés	esp.copa_del_rey	MIR	000000
+100	Numancia	esp.copa_del_rey	NUM	C42A32
+7041	Peña Sport	esp.copa_del_rey	PEN	000000
+9414	Poblense	esp.copa_del_rey	POB	000000
+5463	Ponferradina	esp.copa_del_rey	PON	000000
+3748	Pontevedra	esp.copa_del_rey	PON	000000
+5464	Portugalete	esp.copa_del_rey	POR	000000
+9028	Rayo Majadahonda	esp.copa_del_rey	MAJ	000000
+5401	Real Jaen CF	esp.copa_del_rey	JAEN	000000
+8678	Real Unión Irun	esp.copa_del_rey	RUN	000000
+91	Real Zaragoza	esp.copa_del_rey	ZAR	000099
+22439	Real Ávila	esp.copa_del_rey	AVI	000000
+2571	Recreativo Huelva	esp.copa_del_rey	HUE	000000
+131470	Reus FC Reddis	esp.copa_del_rey	REUS	000000
+133842	Ribadesella	esp.copa_del_rey	RIB	000000
+133850	SD Noja	esp.copa_del_rey	SDN	000000
+22440	Salamanca UDS	esp.copa_del_rey	SAL	000000
+18342	San Sebastián de los Reyes	esp.copa_del_rey	SEB	000000
+5424	Sant Andreu	esp.copa_del_rey	AND	000000
+6856	Sestao	esp.copa_del_rey	SES	000000
+133831	Sporting Hortaleza	esp.copa_del_rey	SPH	000000
+133843	Sporting de Alcázar	esp.copa_del_rey	SDA	000000
+133846	Tavernes de la Valldigna	esp.copa_del_rey	UET	000000
+17573	Trival Valderas	esp.copa_del_rey	TRI	000000
+133844	UB Lebrijana	esp.copa_del_rey	UBL	000000
+133845	UD Castellonense	esp.copa_del_rey	UDC	000000
+7206	UD Logroñés	esp.copa_del_rey	LOG	C60000
+131474	UD Ourense	esp.copa_del_rey	UDO	000000
+19294	Unionistas de Salamanca	esp.copa_del_rey	SAL	000000
+21723	Utebo	esp.copa_del_rey	UTB	000000
+3835	Xerez	esp.copa_del_rey	XER	206dbb
+17565	Zamora CF	esp.copa_del_rey	ZAM	000000

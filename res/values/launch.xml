@@ -1,0 +1,1 @@
+<resources><style name="FluxLaunch" parent="@style/Theme"><item name="android:windowBackground">@drawable/flux_window</item></style></resources>
