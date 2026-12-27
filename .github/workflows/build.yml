@@ -64,7 +64,7 @@ jobs:
           ./gradlew assembleRelease --stacktrace
           ./tools/package.ps1 -Keystore $key -OutputDir ../dist -Light
           javac -encoding UTF-8 -d build/verify light/EnginePackage.java tools/VerifyEngine.java
-          java -cp build/verify dev.fluxwave.browser.VerifyEngine ../archives ../dist ../dist/Flux-2.2.3.apk
+          java -cp build/verify dev.fluxwave.browser.VerifyEngine ../archives ../dist ../dist/Flux-2.2.4.apk
           New-Item -ItemType Directory -Force build/dist | Out-Null
           Copy-Item ../dist/*.apk build/dist/
       - name: Remove signing key
@@ -108,12 +108,12 @@ jobs:
           adb shell settings put system screen_off_timeout 1800000
           adb shell getprop ro.product.cpu.abilist
           sleep 15
-          adb install --no-incremental build/dist/Flux-2.2.3.apk
+          adb install --no-incremental build/dist/Flux-2.2.4.apk
           adb shell cmd uimode night yes
           if ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y imagemagick; fi
           python3 tests/browser.py light
           adb shell am force-stop dev.fluxwave.browser
-          adb install --no-incremental -r build/dist/Flux-2.2.3-Engine-x86_64.apk
+          adb install --no-incremental -r build/dist/Flux-2.2.4-Engine-x86_64.apk
           python3 tests/browser.py engine
 
       - name: Save emulator screenshots

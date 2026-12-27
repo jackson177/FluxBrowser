@@ -9568,7 +9568,7 @@ public class Main extends Activity {
     gap(p, 18);
     p.addView(text("What’s new", 22, true));
     gap(p, 10);
-    item(p,"palette","2.2.3   •   Home and tabs",
+    item(p,"palette","2.2.4   •   Home and tabs",
         "New shortcut badges, connected filters and smoother tab transitions. Bookmark and reading list pages now include tips when empty.",null);
     item(p,"palette","2.2.2   •   Floating navigation",
         "Websites now fill the space behind the floating navigation bar. The bar sits closer to the bottom of the screen. The optional bottom address bar floats above it.",null);

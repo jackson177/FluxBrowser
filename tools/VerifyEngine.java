@@ -14,7 +14,7 @@ public class VerifyEngine {
       for(String abi:new String[]{"arm64-v8a","armeabi-v7a","x86_64"}) {
         EnginePackage plan=new EnginePackage(abi,assets);
         File aar=new File(args[0],"geckoview-"+abi+".aar");
-        File original=new File(args[1],"Flux-2.2.3-Engine-"+abi+".apk");
+        File original=new File(args[1],"Flux-2.2.4-Engine-"+abi+".apk");
         File out=new File("build/check-engine.apk");
         plan.assemble(aar,out,p->{});
         if(Files.mismatch(original.toPath(),out.toPath())!=-1 || !plan.ready(out,p->{}))

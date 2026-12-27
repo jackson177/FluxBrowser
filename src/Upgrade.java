@@ -19,7 +19,7 @@ public final class Upgrade extends ContentProvider {
     if (!"r".equals(mode)) throw new FileNotFoundException();
     String name;
     if ("/update.apk".equals(u.getPath())) name="verified-update.apk";
-    else if ("/engine.apk".equals(u.getPath())) name="engine-41.apk";
+    else if ("/engine.apk".equals(u.getPath())) name="engine-43.apk";
     else throw new FileNotFoundException();
     return ParcelFileDescriptor.open(
         new File(getContext().getCacheDir(), name),
