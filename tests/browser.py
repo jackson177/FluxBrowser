@@ -18,8 +18,11 @@ def screen():
     raise RuntimeError('UI dump failed')
 
 def find(label):
-    items=screen()
-    targets=[n for n in items if label in (n['content-desc'],n['text'])]
+    for _ in range(4):
+        items=screen()
+        targets=[n for n in items if label in (n['content-desc'],n['text'])]
+        if targets:
+            break
     assert targets,(label,[(n['text'],n['content-desc']) for n in items][:24])
     return max(targets,key=lambda n:int(re.findall(r'\d+',n['bounds'])[1]))
 
@@ -28,7 +31,7 @@ def tap(label):
     adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
 
 def frame(name):
-    if sys.argv[1]!='light':return
+    if sys.argv[1]!='light' and name!='blocked':return
     time.sleep(.7)
     png=adb('exec-out','screencap','-p')
     jpg=subprocess.check_output(['convert','png:-','-resize','432x','-quality','92','jpg:-'],input=png)
@@ -54,6 +57,7 @@ try:
     frame('tabs')
     tap('Home')
     tap('Menu')
+    find('Edit shortcuts')
     frame('menu')
     adb('shell','input','keyevent','BACK')
     find('Search the web')
