@@ -116,3 +116,11 @@ jobs:
           adb install --no-incremental -r build/dist/Flux-2.2.3-Engine-x86_64.apk
           python3 tests/browser.py engine
 
+      - name: Save emulator screenshots
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Browser-Android14-screens
+          path: test-screens/*.jpg
+          if-no-files-found: ignore
+          retention-days: 7

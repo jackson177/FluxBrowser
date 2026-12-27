@@ -1,5 +1,6 @@
 """Exercise only built-in destinations on a disposable Android emulator."""
-import subprocess, time, re, base64, sys
+from pathlib import Path
+import subprocess, time, re, sys
 from xml.etree import ElementTree as ET
 
 def adb(*args):
@@ -31,8 +32,9 @@ def frame(name):
     time.sleep(.7)
     png=adb('exec-out','screencap','-p')
     jpg=subprocess.check_output(['convert','png:-','-resize','432x','-quality','92','jpg:-'],input=png)
-    data=base64.b64encode(jpg).decode()
-    for i in range(0,len(data),2800):print('screen-'+name,data[i:i+2800])
+    folder=Path('test-screens')
+    folder.mkdir(exist_ok=True)
+    (folder / (name+'.jpg')).write_bytes(jpg)
 
 assert adb('get-serialno').startswith(b'emulator-')
 try:
