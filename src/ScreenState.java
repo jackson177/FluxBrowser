@@ -50,6 +50,10 @@ final class ScreenState {
     return m.current == null || m.current.atHome || m.current.url.isEmpty() ? "home" : "web";
   }
   String parent(String route) {
+    if ("menu".equals(route)) {
+      if ("web".equals(m.menuParent) || "home".equals(m.menuParent)) return browser();
+      return m.menuParent;
+    }
     return Navigation.parent(route, browser(), appearanceParent, extrasParent,
         Navigation.route(m.newsReturn, m.newsReturnStudio, false),
         Navigation.route(m.managerReturn, m.managerReturnStudio, false), settingsParent);
@@ -68,11 +72,11 @@ final class ScreenState {
     if ("home".equals(next) && m.current != shownTab) previews.remove("home");
     if ("settings".equals(next) && !Navigation.remembersScroll(displayed)
         && !"updates".equals(displayed) && !"teams".equals(displayed) && !"newsTeam".equals(displayed)) {
-      settingsParent = "tabs".equals(displayed) ? "tabs" : browser();
+      settingsParent = "menu".equals(displayed) || "tabs".equals(displayed) ? displayed : browser();
     }
     if ("appearance:0".equals(next) && !displayed.startsWith("appearance:")
         && !"teams".equals(displayed) && !"newsTeam".equals(displayed))
-      appearanceParent = "settings".equals(displayed) ? "settings" : browser();
+      appearanceParent = "menu".equals(displayed) || "settings".equals(displayed) ? displayed : browser();
     if ("extras".equals(next) && !"teams".equals(displayed) && !"newsTeam".equals(displayed))
       extrasParent = "settings".equals(displayed) ? "settings" : browser();
     if (Build.VERSION.SDK_INT < 34 || m.quick || m.priv || m.locked || m.ms(100) == 0

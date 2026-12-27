@@ -13,7 +13,7 @@ final class Navigation {
   }
 
   static boolean restoresPosition(String route) {
-    return remembersScroll(route) || "saved".equals(route) || "reading".equals(route)
+    return "menu".equals(route) || remembersScroll(route) || "saved".equals(route) || "reading".equals(route)
         || "history".equals(route) || "updates".equals(route) || "watch".equals(route)
         || "tabs".equals(route) || "home".equals(route) || "editHome".equals(route);
   }

@@ -900,8 +900,8 @@ public class Main extends Activity {
     tap(
         row,
         () -> {
-          modal.dismiss();
-          job.run();
+          if ("settings".equals(icon) || "palette".equals(icon)) job.run();
+          else runMenuAction(job);
         });
     if (p.getChildCount() > 0) gap(p, 2);
     p.addView(row);
@@ -930,8 +930,7 @@ public class Main extends Activity {
       tap(
           col,
           () -> {
-            modal.dismiss();
-            jobs[k].run();
+            runMenuAction(jobs[k]);
           });
       grow(h, col);
     }
@@ -1419,6 +1418,9 @@ public class Main extends Activity {
     if (!mode.equals("home")) stage.setBackgroundColor(bg);
     screens.host.addView(stage, -1, -1);
     switch (mode) {
+      case "menu":
+        menuScreen();
+        break;
       case "newsTeam":
         newsTeamPicker();
         break;
@@ -1933,6 +1935,10 @@ public class Main extends Activity {
     return surface;
   }
 
+  GradientDrawable addressSurface(int color, int height) {
+    return searchSurface(color, val("navSearchShape") == 1, height);
+  }
+
   void shapeChoice(LinearLayout p, String title, String key, boolean navigation) {
     boolean sizeChoice = key.equals("navSearchSize");
     gap(p,10);
@@ -1992,6 +1998,7 @@ public class Main extends Activity {
               || i == 0 && page.equals("home")
               || i == 1 && (page.equals("saved") || page.equals("reading"))
               || i == 3 && page.equals("tabs")
+              || i == 4 && page.equals("menu")
               || i == 15 && page.equals("watch")
               || i == 8 && page.equals("history")
               || i == 10 && page.equals("settings");
@@ -2093,7 +2100,7 @@ public class Main extends Activity {
           () -> {
             if (i == webSelection()) return;
             lastTap = Math.round(from * 5 - .5f);
-            if (!marked && shape != 3 && i!=0 && i!=1 && i!=3 && i!=8 && i!=10 && i!=15)
+            if (!marked && shape != 3 && i!=0 && i!=1 && i!=3 && i!=4 && i!=8 && i!=10 && i!=15)
               BrowserMotion.indicator(this,indicator,img,symbols[i],false,restingTint,activeTint);
             if (i == 2) {
               newMotion = true;
@@ -2374,7 +2381,9 @@ public class Main extends Activity {
 
   void shortcut(LinearLayout parent, String icon, String label, boolean primary, Runnable job) {
     LinearLayout b = box(true);
-    b.setGravity(Gravity.CENTER);
+    boolean leading = "AI Mode".equals(label) || "Incognito".equals(label);
+    b.setGravity(leading ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
+    if (leading) b.setPaddingRelative(dp(7), 0, dp(9), 0);
     b.setMinimumHeight(dp(num("actionH", 50)));
     b.setBackground(pill(primary ? selected : card, 24));
     ImageView mark = glyph(icon, primary ? on : fg, 20);
@@ -2383,7 +2392,7 @@ public class Main extends Activity {
     gap(b, 8);
     TextView name = line(label, 14);
     name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-    b.addView(name);
+    if (leading) grow(b, name); else b.addView(name);
     b.setTag(label);
     tap(b, job);
     BrowserMotion.press(this,b,mark);
@@ -4086,6 +4095,7 @@ public class Main extends Activity {
     e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
     e.setImeOptions(EditorInfo.IME_ACTION_GO);
     e.setTag("addressInput");
+    e.setBackground(addressSurface(card, 52));
     p.addView(e);
     LinearLayout urlActions = box(false);
     p.addView(urlActions);
@@ -4742,9 +4752,9 @@ public class Main extends Activity {
       color = Color.HSVToColor(new float[]{hue, .55f, .76f});
     }
     float amount = color == 0 ? 0f : dark ? .14f : .12f;
-    if (floatingAddress != null) header.setBackground(pill(tint(bg, color, amount), 28));
+    if (floatingAddress != null) header.setBackground(addressSurface(tint(bg, color, amount), 56));
     else header.setBackgroundColor(tint(bg, color, amount));
-    search.setBackground(pill(tint(card, color, amount * .55f), 26));
+    search.setBackground(addressSurface(tint(card, color, amount * .55f), 44));
     bar.setBackground(pill(tint(nav, color, amount), floating ? 36 : 0));
   }
 
@@ -4815,7 +4825,7 @@ public class Main extends Activity {
       return;
     }
     floatingAddress = box(false);
-    header.setBackground(pill(bg, 28));
+    header.setBackground(addressSurface(bg, 56));
     header.setClipToOutline(true);
     header.setClickable(true);
     floatingAddress.setElevation(dp(4));
@@ -4851,7 +4861,8 @@ public class Main extends Activity {
         });
     SwipeArea url = new SwipeArea(null, true);
     url.setTag("webSearch");
-    url.setBackground(pill(card, 26));
+    url.setBackground(addressSurface(card, 44));
+    url.setClipToOutline(true);
     security =
         button(
             "tune",
@@ -4936,7 +4947,8 @@ public class Main extends Activity {
     btn(h,"arrow_forward","Forward",()->{if(engine.forward)engine.goForward();});
     SwipeArea url=new SwipeArea(null,true);
     url.setTag("webSearch");
-    url.setBackground(pill(card,26));
+    url.setBackground(addressSurface(card, 44));
+    url.setClipToOutline(true);
     security=button("extension","Extension controls",()->extensions.mozilla.controls(engine));
     security.setColorFilter(accent);
     put(url,security,44,44);
@@ -5521,11 +5533,30 @@ public class Main extends Activity {
     }
   }
 
+  String menuParent = "home";
+
   void menu() {
-    LinearLayout p = box(false);
+    if ("menu".equals(page)) return;
+    menuParent = switch (page) {
+      case "home", "web", "saved", "reading", "history", "tabs", "watch" -> page;
+      default -> screens.browser();
+    };
+    show("menu");
+  }
+
+  void runMenuAction(Runnable job) {
+    // Page tools such as Find and Split need the live browser surface attached.
+    if ("web".equals(menuParent) && "web".equals(screens.browser())) show("web");
+    job.run();
+  }
+
+  void menuScreen() {
+    LinearLayout p = screen();
+    header(p, "Menu");
     Tab t = current;
-    boolean browsing = page.equals("web") && t.w != null;
-    boolean extensionPage = page.equals("web") && t.gecko!=null;
+    boolean fromWeb = "web".equals(menuParent) && "web".equals(screens.browser());
+    boolean browsing = fromWeb && t.w != null && !t.extensionMode;
+    boolean extensionPage = fromWeb && t.gecko!=null && t.extensionMode;
     if(extensionPage) {
       shortcuts(p,new String[]{"bookmark","share","link","refresh"},new String[]{"Save","Share","Copy link","Reload"},
         new Runnable[]{()->save(t.label(),t.url),()->share(t.url),()->copy(t.url),()->t.gecko.reload()});
@@ -5632,7 +5663,6 @@ public class Main extends Activity {
     if (!browsing && !extensionPage && !priv) menuRow(options, "edit", "Edit shortcuts", this::editPins);
     menuRow(options, "palette", "Appearance", () -> show("appearance"));
     menuRow(options, "settings", "Settings", () -> show("settings"));
-    popup(p);
   }
 
   void find() {
@@ -6044,7 +6074,7 @@ public class Main extends Activity {
     "add",
     "tab",
     "flux_menu",
-    "auto_awesome",
+    "ai_search",
     "incognito",
     "download",
     "history",
@@ -6481,6 +6511,7 @@ public class Main extends Activity {
           null,
           () -> arrange("shortcutPillOrder", homePillNames));
     } else if (studioPage == 4) {
+      p.addView(text("Navigation search shape also applies to the web address bar and search input.",14,false));
       boolean searchAssigned=false;
       for(int slot=0;slot<5;slot++) if(navId(slot)==9) searchAssigned=true;
       if(!searchAssigned) {
@@ -9568,6 +9599,8 @@ public class Main extends Activity {
     gap(p, 18);
     p.addView(text("What’s new", 22, true));
     gap(p, 10);
+    item(p,"flux_menu","2.2.5   •   Menu and search",
+        "Menu now opens in its own navigation tab. The floating address bar follows your search shape. AI Mode has a new search icon and both Home shortcuts align to the start.",null);
     item(p,"palette","2.2.4   •   Home and tabs",
         "New shortcut badges, connected filters and smoother tab transitions. Bookmark and reading list pages now include tips when empty.",null);
     item(p,"palette","2.2.2   •   Floating navigation",
@@ -11350,6 +11383,10 @@ public class Main extends Activity {
   public void onBackPressed() {
     if (editing) {
       editHome();
+      return;
+    }
+    if (page.equals("menu") && !locked) {
+      show(screens.parent("menu"));
       return;
     }
     if (page.equals("newsTeam") && !locked) {

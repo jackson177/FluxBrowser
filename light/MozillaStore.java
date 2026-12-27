@@ -30,7 +30,7 @@ final class MozillaStore {
   boolean available() { return false; }
   int count() { return 0; }
   boolean alive() { return !m.isDestroyed() && !m.isFinishing(); }
-  File cached() { return new File(m.getCacheDir(),"engine-43.apk"); }
+  File cached() { return new File(m.getCacheDir(),"engine-45.apk"); }
   void started() {
     if(!supported()) return;
     for(String abi:Build.SUPPORTED_ABIS) {
@@ -184,7 +184,7 @@ final class MozillaStore {
         }
         owner.check();
         error="The update does not match this installation. Use a Flux update signed with the same key.";
-        if(m.verifiedPackage(apk).getLongVersionCode()!=43) throw new IOException();
+        if(m.verifiedPackage(apk).getLongVersionCode()!=45) throw new IOException();
         ok=true;
       } catch(Exception ignored) {
         if(!owner.cancelled && apk.exists() && !ok) apk.delete();
@@ -221,7 +221,7 @@ final class MozillaStore {
           });
       return;
     }
-    m.choose("Verified Flux 2.2.4 with Firefox engine",new String[]{"Open Android installer","Later"},i->{
+    m.choose("Verified Flux 2.2.5 with Firefox engine",new String[]{"Open Android installer","Later"},i->{
       if(i!=0) return;
       try {
         m.saveTabs();
