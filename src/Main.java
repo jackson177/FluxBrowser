@@ -752,20 +752,6 @@ public class Main extends Activity {
 
   }
 
-  void expandIndicator(View v, boolean persistent) {
-    v.animate().cancel();
-    v.setScaleX(.12f);
-    v.setAlpha(1f);
-    v.animate()
-        .scaleX(1)
-        .setDuration(ms(155))
-        .setInterpolator(new android.view.animation.PathInterpolator(.18f, 0, .12f, 1))
-        .withEndAction(
-            () -> {
-              if (!persistent) v.animate().alpha(0f).setDuration(ms(100)).start();
-            })
-        .start();
-  }
 
   void popup(LinearLayout p) {
     popup(p, null);
@@ -2032,17 +2018,18 @@ public class Main extends Activity {
               shape == 2 ? dp(3) : dp(height),
               shape == 2 ? Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL : Gravity.CENTER));
       if (active) previousSlot = pos;
-      if ((active && previous != pos && !center && marked) || lastTap == pos) {
-        expandIndicator(indicator, marked);
-        lastTap = -1;
-      }
-
+      boolean animateChoice = active && previous != pos && !center && marked;
+      if (lastTap == pos) lastTap = -1;
       ImageView img =
           glyph(
               (active && iconId("filled_" + symbols[i]) != 0 ? "filled_" : "") + symbols[i],
               center ? centerIcon : i==9 ? selectedIcon : active ? (shape < 2 ? selectedIcon : accent) : muted,
               26);
       tile.addView(img, new FrameLayout.LayoutParams(dp(27), dp(27), Gravity.CENTER));
+      int activeTint = center ? centerIcon : shape < 2 ? selectedIcon : accent;
+      int restingTint = center ? centerIcon : i==9 ? selectedIcon : muted;
+      if (animateChoice)
+        BrowserMotion.indicator(this,indicator,img,symbols[i],true,restingTint,activeTint);
       if (i == WebDestination.AI || i == WebDestination.GEMINI) {
         webIndicators.put(
             i,
@@ -2051,8 +2038,13 @@ public class Main extends Activity {
               if (center) return;
               img.setColorFilter(chosen ? (shape < 2 ? selectedIcon : accent) : muted);
               indicator.animate().cancel();
-              if (chosen && shape != 3) expandIndicator(indicator, true);
-              else indicator.setAlpha(0f);
+              if (chosen && shape != 3)
+                BrowserMotion.indicator(this,indicator,img,symbols[i],true,restingTint,activeTint);
+              else {
+                indicator.animate().setUpdateListener(null);
+                indicator.setAlpha(0f);
+                img.setImageResource(iconId(symbols[i]));
+              }
             });
       }
       if (i == 3 && val("badge") != 2) {
@@ -2101,7 +2093,8 @@ public class Main extends Activity {
           () -> {
             if (i == webSelection()) return;
             lastTap = Math.round(from * 5 - .5f);
-            expandIndicator(indicator, marked);
+            if (!marked && shape != 3 && i!=0 && i!=1 && i!=3 && i!=8 && i!=10 && i!=15)
+              BrowserMotion.indicator(this,indicator,img,symbols[i],false,restingTint,activeTint);
             if (i == 2) {
               newMotion = true;
               startFraction = from;
@@ -2356,7 +2349,7 @@ public class Main extends Activity {
         base = accent;
         light = tint(base, fg, .6f);
       }
-      ink.setStrokeWidth(w * num("stroke", 11) / 154f);
+      ink.setStrokeWidth(w * num("stroke", 6) / 154f);
       ink.setShader(
           new SweepGradient(
               w / 2f,
@@ -2382,15 +2375,18 @@ public class Main extends Activity {
   void shortcut(LinearLayout parent, String icon, String label, boolean primary, Runnable job) {
     LinearLayout b = box(true);
     b.setGravity(Gravity.CENTER);
-    b.setMinimumHeight(dp(num("actionH", 44)));
+    b.setMinimumHeight(dp(num("actionH", 50)));
     b.setBackground(pill(primary ? selected : card, 24));
-    put(b, glyph(icon, primary ? fg : muted, 21), 21, 21);
+    ImageView mark = glyph(icon, primary ? on : fg, 20);
+    BrowserMotion.badge(this, mark, primary ? accent : selected, primary);
+    put(b, mark, 36, 36);
     gap(b, 8);
     TextView name = line(label, 14);
     name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     b.addView(name);
     b.setTag(label);
     tap(b, job);
+    BrowserMotion.press(this,b,mark);
     grow(parent, b);
   }
 
@@ -2417,10 +2413,10 @@ public class Main extends Activity {
       }
     }
 
-    if (val("logo") != 2) put(h, logo, 58, 58);
+    if (val("logo") != 2) put(h, logo, 48, 48);
     grow(h, word(priv ? "flux   •   Private" : val("logo") == 0 ? "flux" : "", 28));
     FrameLayout profileButton = new FrameLayout(this);
-    profileButton.addView(avatar(38), new FrameLayout.LayoutParams(dp(38), dp(38), Gravity.CENTER));
+    profileButton.addView(avatar(37), new FrameLayout.LayoutParams(dp(37), dp(37), Gravity.CENTER));
     if (!priv && val("ring") != 3) profileButton.addView(new ProfileRing(), -1, -1);
     profileButton.setContentDescription("Profile");
     tap(profileButton, this::profile);
@@ -2439,7 +2435,7 @@ public class Main extends Activity {
         addWeather(top);
         gap(top, 9);
       }
-      put(top, profileButton, 50, 50);
+      put(top, profileButton, 44, 44);
       p.addView(top);
       if (val("reach") == 0) {
         if (val("logo") != 2) p.addView(h);
@@ -2463,7 +2459,7 @@ public class Main extends Activity {
         put(p, h, -1, val("logo") == 2 ? 1 : 67);
       }
     } else {
-      put(h, profileButton, 50, 50);
+      put(h, profileButton, 44, 44);
       p.addView(h);
     }
     gap(p, 10);
@@ -2641,6 +2637,7 @@ public class Main extends Activity {
         label.setGravity(Gravity.CENTER);
         label.setMinHeight(dp(40));
         pad(label, 8, 8);
+        if(label==games)gap(selector,4);
         grow(selector, label);
       }
       put(p, selector, -1, -2);
@@ -2654,7 +2651,7 @@ public class Main extends Activity {
             boolean chosen = (label == games) == matches;
             label.setSelected(chosen);
             label.setTextColor(chosen ? on : fg);
-            label.setBackground(pill(chosen ? accent : Color.TRANSPARENT, 24));
+            label.setBackground(BrowserMotion.segment(Main.this,label==pins,chosen));
           }
           scoreViews.remove(pane);
           if (scoreViews.isEmpty()) {
@@ -2667,13 +2664,7 @@ public class Main extends Activity {
           pane.setPadding(0, 0, 0, 0);
           if (matches) watch(pane, primaryClub(), 3);
           else renderPins(pane);
-          if (animate && ms(100) > 0 && android.animation.ValueAnimator.areAnimatorsEnabled()) {
-            pane.animate().cancel();
-            pane.setTranslationX(dp(matches ? 9 : -9));
-            pane.setAlpha(.68f);
-            pane.animate().translationX(0).alpha(1).setDuration(ms(150))
-                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
-          }
+          if (animate) BrowserMotion.reveal(Main.this,pane);
         }
       }
       PaneSwitch control = new PaneSwitch();
@@ -5006,7 +4997,9 @@ public class Main extends Activity {
       LinearLayout segment = box(true);
       segment.setGravity(Gravity.CENTER);
       segment.setMinimumHeight(dp(46));
-      if (active) segment.setBackground(pill(accent, 28));
+      if(j==1)gap(segments,4);
+      segment.setSelected(active);
+      segment.setBackground(BrowserMotion.segment(this,j==0,active));
       put(segment, glyph(j == 0 ? "tabs" : "incognito", active ? on : fg, 23), 23, 23);
       gap(segment, 8);
       TextView name = text(j == 0 ? "Tabs" : "Incognito", 15, active);
@@ -5434,20 +5427,42 @@ public class Main extends Activity {
     if (saved && !priv) btn(h,"lock","Encrypted sync",librarySync::open);
     if (saved) {
       LinearLayout r = box(true);
+      r.setBackground(pill(nav,28));
+      pad(r,4,4);
       for (String name : new String[] {"saved", "reading"}) {
         TextView v = text(name.equals("saved") ? "Bookmarks" : "Reading list", 15, true);
-        v.setBackground(pill(key.equals(name) ? selected : card, 24));
+        if(name.equals("reading"))gap(r,4);
+        boolean chosen=key.equals(name);
+        v.setSelected(chosen);
+        v.setTextColor(chosen?on:fg);
+        v.setBackground(BrowserMotion.segment(this,name.equals("saved"),chosen));
         v.setGravity(Gravity.CENTER);
         pad(v, 3, 12);
-        tap(v, () -> show(name));
+        tap(v, () -> { if(!chosen)show(name); });
         grow(r, v);
-        gap(r, 4);
       }
       p.addView(r);
       gap(p, 12);
     }
     JSONArray a = list(key);
-    if (a.length() == 0) p.addView(text("Nothing here yet", 16, false));
+    if (a.length() == 0 && saved) {
+      boolean reading=key.equals("reading");
+      LinearLayout empty=box(false);
+      empty.setGravity(Gravity.CENTER);
+      pad(empty,18,24);
+      empty.setBackground(pill(card,28));
+      ImageView mark=glyph(reading?"schedule":"bookmark",on,28);
+      BrowserMotion.badge(this,mark,accent,!reading);
+      pad(mark,15,15);
+      put(empty,mark,64,64);
+      gap(empty,14);
+      empty.addView(text(reading?"Read it later":"Keep a page handy",20,true));
+      gap(empty,6);
+      TextView tip=text(reading?"Pages added to your reading list appear here.":"Open a page and choose Save from the menu.",15,false);
+      tip.setGravity(Gravity.CENTER);
+      empty.addView(tip);
+      p.addView(empty);
+    } else if(a.length()==0)p.addView(text("Nothing here yet",16,false));
     libraryChunk(key, p, a, 0);
   }
 
@@ -6028,7 +6043,7 @@ public class Main extends Activity {
     "bookmark",
     "add",
     "tab",
-    "more_vert",
+    "flux_menu",
     "auto_awesome",
     "incognito",
     "download",
@@ -8984,8 +8999,15 @@ public class Main extends Activity {
       pad(tile, 15, 12);
       TextView v = line(row[4] + "   ·   " + age(row[3]), 12);
       v.setTextColor(fg);
-      tile.addView(v);
-      gap(tile, 6);
+      LinearLayout source = box(true);
+      grow(source,v);
+      ImageView open = glyph("arrow_forward",on,16);
+      open.setRotation(-45);
+      open.setBackground(pill(accent,14));
+      pad(open,4,4);
+      put(source,open,24,24);
+      tile.addView(source);
+      gap(tile, 3);
       TextView h = text(row[0], 16, true);
       h.setMaxLines(3);
       h.setEllipsize(TextUtils.TruncateAt.END);
@@ -9009,6 +9031,7 @@ public class Main extends Activity {
             if (modal != null) modal.dismiss();
             openLink(row[1]);
           });
+      BrowserMotion.press(this,tile,null);
       put(rail.content, tile, HOME_CARD_WIDTH, HOME_CARD_HEIGHT);
       gap(rail.content, 10);
     }
@@ -9545,6 +9568,8 @@ public class Main extends Activity {
     gap(p, 18);
     p.addView(text("What’s new", 22, true));
     gap(p, 10);
+    item(p,"palette","2.2.3   •   Home and tabs",
+        "New shortcut badges, connected filters and smoother tab transitions. Bookmark and reading list pages now include tips when empty.",null);
     item(p,"palette","2.2.2   •   Floating navigation",
         "Websites now fill the space behind the floating navigation bar. The bar sits closer to the bottom of the screen. The optional bottom address bar floats above it.",null);
     item(p,"palette","2.2.1   •   Home and navigation",

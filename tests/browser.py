@@ -1,0 +1,62 @@
+"""Exercise only built-in destinations on a disposable Android emulator."""
+import subprocess, time, re, base64, sys
+from xml.etree import ElementTree as ET
+
+def adb(*args):
+    return subprocess.check_output(['adb', *args])
+
+def screen():
+    time.sleep(.8)
+    for _ in range(4):
+        try:
+            adb('shell','uiautomator','dump','/sdcard/screen.xml')
+            tree=ET.fromstring(adb('exec-out','cat','/sdcard/screen.xml'))
+            return [n.attrib for n in tree.iter('node') if n.get('package')=='dev.fluxwave.browser']
+        except (subprocess.CalledProcessError,ET.ParseError):
+            time.sleep(1)
+    raise RuntimeError('UI dump failed')
+
+def find(label):
+    items=screen()
+    targets=[n for n in items if label in (n['content-desc'],n['text'])]
+    assert targets,(label,[(n['text'],n['content-desc']) for n in items][:24])
+    return max(targets,key=lambda n:int(re.findall(r'\d+',n['bounds'])[1]))
+
+def tap(label):
+    l,t,r,b=map(int,re.findall(r'\d+',find(label)['bounds']))
+    adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
+
+def frame(name):
+    if sys.argv[1]!='light':return
+    time.sleep(.7)
+    png=adb('exec-out','screencap','-p')
+    jpg=subprocess.check_output(['convert','png:-','-resize','432x','-quality','92','jpg:-'],input=png)
+    data=base64.b64encode(jpg).decode()
+    for i in range(0,len(data),2800):print('screen-'+name,data[i:i+2800])
+
+assert adb('get-serialno').startswith(b'emulator-')
+try:
+    adb('shell','am','start','-W','-n','dev.fluxwave.browser/.Main')
+    time.sleep(4)
+    find('Search the web')
+    frame('home')
+    tap('Saved')
+    find('Keep a page handy')
+    frame('saved')
+    tap('Reading list')
+    find('Read it later')
+    tap('Home')
+    tap('New tab')
+    tap('Tabs')
+    find('Incognito')
+    frame('tabs')
+    tap('Home')
+    tap('Menu')
+    frame('menu')
+    adb('shell','input','keyevent','BACK')
+    find('Search the web')
+    print(sys.argv[1],'navigation PASSED')
+except Exception:
+    frame('blocked')
+    print(adb('logcat','-d','-b','crash').decode()[:1700])
+    raise

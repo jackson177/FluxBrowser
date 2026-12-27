@@ -3,13 +3,13 @@ package dev.fluxwave.browser;
 import android.animation.*;
 import android.graphics.Rect;
 import android.view.*;
-import android.view.animation.PathInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.*;
 
 /** Depth transition on the real destination. Thumbnails never leave their cards. */
 final class TabMotion {
   private final Main m;
-  private final PathInterpolator easing = new PathInterpolator(.18f, .72f, .18f, 1f);
+  private final OvershootInterpolator easing = new OvershootInterpolator(.92f);
   private ValueAnimator running;
   private int serial;
   private boolean pending, overview;
@@ -78,19 +78,19 @@ final class TabMotion {
 
   private void reveal(View content) {
     // The dock stays still. A small, uniform zoom with a short fade settles at native resolution.
-    final float depth = overview ? .038f : -.045f;
+    final float depth = overview ? .032f : -.055f;
     content.setPivotX(content.getWidth() * anchorX);
     content.setPivotY(content.getHeight() * anchorY);
     ValueAnimator a = ValueAnimator.ofFloat(1f, 0f);
     running = a;
-    a.setDuration(m.ms(overview ? 205 : 225));
+    a.setDuration(m.ms(overview ? 250 : 280));
     a.setInterpolator(easing);
     a.addUpdateListener(frame -> {
       float left = (float) frame.getAnimatedValue();
       float scale = 1f + depth * left;
       content.setScaleX(scale);
       content.setScaleY(scale);
-      content.setAlpha(1f - .68f * left * left);
+      content.setAlpha(1f - .45f * Math.max(0f,left));
     });
     a.addListener(new AnimatorListenerAdapter() {
       public void onAnimationEnd(Animator ended) {

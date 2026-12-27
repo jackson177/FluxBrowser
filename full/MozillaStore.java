@@ -76,7 +76,7 @@ final class MozillaStore implements WebExtensionController.PromptDelegate, WebEx
   }
   void started() {
     if(supported()) {
-      new File(m.getCacheDir(),"engine-39.apk").delete();
+      new File(m.getCacheDir(),"engine-41.apk").delete();
       if(m.flag("clearGecko22",false)) clear();
     }
     if(supported() && m.flag("hasAddons",false)) load();

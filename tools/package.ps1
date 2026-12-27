@@ -19,21 +19,21 @@ function Write-FluxRelease([string]$Unsigned,[string]$Signed,[int]$Code) {
   & "$bt/zipalign$exe" -c 4 $Signed
   if($LASTEXITCODE){throw 'Alignment failed'}
   $info=& "$bt/aapt$exe" dump badging $Signed
-  if($LASTEXITCODE -or $info[0] -notmatch "name='dev.fluxwave.browser' versionCode='$Code' versionName='2.2.2'"){throw 'Package mismatch'}
+  if($LASTEXITCODE -or $info[0] -notmatch "name='dev.fluxwave.browser' versionCode='$Code' versionName='2.2.3'"){throw 'Package mismatch'}
   $info | Select-String '^package:|^native-code:'
 }
 if($Light) {
-  Write-FluxRelease "$build/Flux-release-unsigned.apk" "$OutputDir/Flux-2.2.2.apk" 38
+  Write-FluxRelease "$build/Flux-release-unsigned.apk" "$OutputDir/Flux-2.2.3.apk" 40
 } else {
   if(!$AarDir){throw 'Specify the GeckoView archive directory'}
   foreach($abi in 'arm64-v8a','armeabi-v7a','x86_64') {
     $aar="$AarDir/geckoview-$abi.aar"
-    $signed="$OutputDir/Flux-2.2.2-Engine-$abi.apk"
+    $signed="$OutputDir/Flux-2.2.3-Engine-$abi.apk"
     node tools/engine.cjs prepare $abi $aar "$build/Flux-$abi-release-unsigned.apk" build/prepared.apk
     if($LASTEXITCODE){throw 'Preparation failed'}
     & "$bt/zipalign$exe" -f 4 build/prepared.apk build/aligned.apk
     if($LASTEXITCODE){throw 'Alignment failed'}
-    Write-FluxRelease build/aligned.apk $signed 39
+    Write-FluxRelease build/aligned.apk $signed 41
     node tools/engine.cjs plan $abi $aar $signed
     if($LASTEXITCODE){throw 'Plan verification failed'}
   }
