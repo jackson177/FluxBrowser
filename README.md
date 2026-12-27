@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.svg" width="128" alt="Flux Browser app icon">
+  <img src="docs/browser-icon.svg" width="128" alt="Flux Browser app icon">
 </p>
 
 <h1 align="center">Flux Browser</h1>
