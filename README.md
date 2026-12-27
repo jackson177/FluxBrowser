@@ -3,27 +3,27 @@
 <p align="center">An Android browser with a customizable home screen, a floating toolbar and optional Firefox extensions.</p>
 
 <p align="center">
-  <a href="https://github.com/jackson177/FluxBrowser/releases/download/v2.2.3/Flux-2.2.3.apk"><strong>Download Lite · 10.9 MB</strong></a> ·
-  <a href="https://github.com/jackson177/FluxBrowser/releases/tag/v2.2.3">Engine APKs and checksums</a> ·
-  <a href="docs/2.2.3.md">Changelog</a>
+  <a href="https://github.com/jackson177/FluxBrowser/releases/download/v2.2.4/Flux-2.2.4.apk"><strong>Download Lite · 10.9 MB</strong></a> ·
+  <a href="https://github.com/jackson177/FluxBrowser/releases/tag/v2.2.4">Engine APKs and checksums</a> ·
+  <a href="docs/2.2.4.md">Changelog</a>
 </p>
 
 ## Start here
 
-Flux Browser 2.2.3 requires **Android 10 or later**. Download **one APK**.
+Flux Browser 2.2.4 requires **Android 10 or later**. Download **one APK**.
 
-> **Compatibility warning** — This release is for fresh installs. Android cannot update the earlier Browser builds 38 and 39 signed with the previous key. Keep your existing installation until you have exported and verified your data. Uninstalling deletes local data, including tabs and sign-ins. Some data may not be transferable.
+> **Fresh installation required if you have 2.2.3 or an older build signed with a different key.** Android blocks updates across these signing keys. Before uninstalling, export what you need and check that your backup works. Uninstalling erases local data. Some data, including sign-ins, may not be transferable.
 
-Signing certificate SHA-256 `9b717e403c5f174d40ce6bbf9e770ac7973e9fcf910047edd45841a611651f79`
+Signing certificate SHA-256 `28d87c7f6e610ef8ef1973ad7ccc4a6d64d79ee6c5d2933b86f1a09b5c75c685`
 
 **Lite** uses Android System WebView. You can add Firefox later through **Menu → Extensions → Online → Get Firefox engine**. The larger APKs include Mozilla GeckoView for Firefox tabs and extensions from the start.
 
 | Edition | Download size | Device |
 | --- | ---: | --- |
-| [Lite · recommended](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.3/Flux-2.2.3.apk) | 10.9 MB | All supported devices |
-| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.3/Flux-2.2.3-Engine-x86_64.apk) | 116.3 MB | x86_64 |
-| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.3/Flux-2.2.3-Engine-armeabi-v7a.apk) | 108.3 MB | armeabi-v7a |
-| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.3/Flux-2.2.3-Engine-arm64-v8a.apk) | 111.2 MB | arm64-v8a |
+| [Lite · recommended](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.4/Flux-2.2.4.apk) | 10.9 MB | All supported devices |
+| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.4/Flux-2.2.4-Engine-x86_64.apk) | 116.3 MB | x86_64 |
+| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.4/Flux-2.2.4-Engine-armeabi-v7a.apk) | 108.3 MB | armeabi-v7a |
+| [Bundled Firefox engine](https://github.com/jackson177/FluxBrowser/releases/download/v2.2.4/Flux-2.2.4-Engine-arm64-v8a.apk) | 111.2 MB | arm64-v8a |
 
 ## Screenshots
 
@@ -42,11 +42,11 @@ Captured on a clean Android 14 emulator. [View the Menu](docs/screenshots/menu.j
 
 ## Choose an edition
 
-Build 40 is the lightweight edition. Standard tabs use Android System WebView. Flux themes, custom rules and filter lists work without an additional engine. Existing Firefox tabs open a placeholder with a choice to install the engine or open a separate WebView copy. Firefox sign-ins and add-ons stay inactive until the engine is installed. If you clear browsing data in this edition, deletion of earlier Gecko site data is queued until Gecko is available again.
+Build 42 is the lightweight edition. Standard tabs use Android System WebView. Flux themes, custom rules and filter lists work without an additional engine. Existing Firefox tabs open a placeholder with a choice to install the engine or open a separate WebView copy. Firefox sign-ins and add-ons stay inactive until the engine is installed. If you clear browsing data in this edition, deletion of earlier Gecko site data is queued until Gecko is available again.
 
-Build 41 adds the Firefox engine. In the Personal profile open Menu → Extensions → Online → Get Firefox engine. Allow at least 300 MB of free space and additional room for Android to install the app. Flux downloads the matching archive from Mozilla, verifies it, prepares a signed update in private cache and asks for Android confirmation. If Android requires permission to install from Flux, return to Online after granting permission and select the saved update. You can disable that permission after installation. Reopen Flux from the app icon when finished.
+Build 43 adds the Firefox engine. In the Personal profile open Menu → Extensions → Online → Get Firefox engine. Allow at least 300 MB of free space and additional room for Android to install the app. Flux downloads the matching archive from Mozilla, verifies it, prepares a signed update in private cache and asks for Android confirmation. If Android requires permission to install from Flux, return to Online after granting permission and select the saved update. You can disable that permission after installation. Reopen Flux from the app icon when finished.
 
-The engine replaces the app in place. It cannot be removed as a separate feature. Build 40 cannot install over 41 as a normal update. For a direct install use the matching build 41 APK for arm64-v8a, armeabi-v7a or x86_64. A future update must have a higher version code and the same certificate.
+The engine replaces the app in place. It cannot be removed as a separate feature. Build 42 cannot install over 43 as a normal update. For a direct install use the matching build 43 APK for arm64-v8a, armeabi-v7a or x86_64. A future update must have a higher version code and the same certificate.
 
 ## Installing and using extensions
 
@@ -76,7 +76,7 @@ The source omits generated plans and all signing secrets. From the Flux folder, 
       ./tools/package.ps1 -Keystore ../release.p12 -OutputDir ../dist -Light
     } finally { $env:FLUX_SIGN = $null }
     javac -encoding UTF-8 -d build/verify light/EnginePackage.java tools/VerifyEngine.java
-    java -cp build/verify dev.fluxwave.browser.VerifyEngine ../archives ../dist ../dist/Flux-2.2.3.apk
+    java -cp build/verify dev.fluxwave.browser.VerifyEngine ../archives ../dist ../dist/Flux-2.2.4.apk
 
 ## How the update works
 
