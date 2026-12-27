@@ -59,6 +59,70 @@ final class BrowserMotion {
     icon.setPadding(inset,inset,inset,inset);
   }
 
+  // Keep each shortcut's silhouette stable while navigating in one foreground session.
+  static final class Badges {
+    private final java.util.Map<String,Integer> styles = new java.util.LinkedHashMap<>();
+    private final java.util.WeakHashMap<View,Runnable> visible = new java.util.WeakHashMap<>();
+    private final java.util.ArrayList<Integer> bag = new java.util.ArrayList<>();
+    private int style(String key) {
+      return styles.computeIfAbsent(key,k -> {
+        if (bag.isEmpty()) {
+          for(int i=0;i<12;i++) bag.add(i);
+          java.util.Collections.shuffle(bag);
+        }
+        return bag.remove(bag.size()-1);
+      });
+    }
+    void bind(Main m, View mark, String key, int color) {
+      java.lang.ref.WeakReference<View> ref = new java.lang.ref.WeakReference<>(mark);
+      Runnable paint = () -> {
+        View v=ref.get();
+        if(v!=null) v.setBackground(silhouette(m,style(key),color));
+      };
+      visible.put(mark,paint);
+      paint.run();
+    }
+    void shuffle() {
+      int offset=1+new java.util.Random().nextInt(11);
+      styles.replaceAll((key,old)->(old+offset)%12);
+      bag.replaceAll(old->(old+offset)%12);
+      for(Runnable update:visible.values()) update.run();
+    }
+  }
+
+  static android.graphics.drawable.Drawable silhouette(Main m,int style,int color) {
+    if(style<5){
+      GradientDrawable g=new GradientDrawable();
+      float big=m.dp(18), small=m.dp(6), mid=m.dp(12);
+      float[][] radii={{big,big,small,small,big,big,small,small},
+          {small,small,big,big,small,small,big,big},
+          {big,big,big,big,small,small,small,small},
+          {mid,mid,mid,mid,mid,mid,mid,mid},
+          {big,big,big,big,big,big,big,big}};
+      g.setCornerRadii(radii[style]);
+      g.setColor(color);
+      return g;
+    }
+    Path path=new Path();
+    for(int i=0;i<144;i++){
+      double angle=i*Math.PI/72, depth=style<8?5:3.7;
+      double r=49-depth+depth*Math.cos((style-1)*angle+(style%2==0?Math.PI:0));
+      float x=50+(float)(r*Math.cos(angle)), y=50+(float)(r*Math.sin(angle));
+      if(i==0)path.moveTo(x,y); else path.lineTo(x,y);
+    }
+    path.close();
+    ShapeDrawable g=new ShapeDrawable(new PathShape(path,100,100));
+    g.getPaint().setAntiAlias(true);
+    g.getPaint().setColor(color);
+    return g;
+  }
+
+  static void edges(Main m, View v, boolean first, boolean last, int radius) {
+    float outer=m.dp(radius), inner=m.dp(Math.min(6,radius/3));
+    float a=first?outer:inner, b=last?outer:inner;
+    ((GradientDrawable)v.getBackground()).setCornerRadii(new float[]{a,a,b,b,b,b,a,a});
+  }
+
   static GradientDrawable segment(Main m, boolean left, boolean chosen) {
     GradientDrawable shape=new GradientDrawable();
     float a=m.dp(left?24:8), b=m.dp(left?8:24);

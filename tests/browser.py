@@ -30,6 +30,15 @@ def tap(label):
     l,t,r,b=map(int,re.findall(r'\d+',find(label)['bounds']))
     adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
 
+def dock_area():
+    # Check pixels on the actual + button, independent of shape previews.
+    slot=next(n for n in screen() if n['content-desc']=='New tab')
+    l,t,r,b=map(int,re.findall(r'\d+',slot['bounds']))
+    png=adb('exec-out','screencap','-p')
+    data=subprocess.check_output(['convert','png:-','-crop',f'{r-l}x{b-t}+{l}+{t}',
+                                  '+repage','-depth','8','gray:-'],input=png)
+    return sum(x>130 for x in data)
+
 def frame(name):
     if sys.argv[1]!='light' and name!='blocked':return
     time.sleep(.7)
@@ -65,9 +74,19 @@ try:
         adb('shell','input','swipe','450','1350','450','600','350')
     tap('Appearance')
     tap('Navigation')
-    tap('Navigation search shape · Squircle')
-    assert find('Navigation search shape · Squircle')['selected']=='true'
+    tap('New tab and Search size · Standard')
+    tap('New tab and Search shape · Rounded')
+    rounded=dock_area()
+    tap('New tab and Search shape · Squircle')
+    assert find('New tab and Search shape · Squircle')['selected']=='true'
+    square=dock_area()
+    tap('New tab and Search size · Compact')
+    compact=dock_area()
+    print('New tab pixel areas',rounded,square,compact)
+    assert square>rounded*1.03 and compact<square*.94, (rounded,square,compact)
     frame('shape')
+    tap('New tab and Search size · Standard')
+    tap('New tab and Search shape · Rounded')
     adb('shell','input','keyevent','BACK')
     find('Navigation')
     adb('shell','input','keyevent','BACK')

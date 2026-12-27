@@ -8,8 +8,8 @@ android {
         applicationId 'dev.fluxwave.browser'
         minSdk 29
         targetSdk 35
-        versionCode engine ? 45 : 44
-        versionName '2.2.5'
+        versionCode engine ? 47 : 46
+        versionName '2.2.6'
     }
     sourceSets {
         main {

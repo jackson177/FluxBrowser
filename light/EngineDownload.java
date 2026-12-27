@@ -32,7 +32,7 @@ final class EngineDownload {
         c.setUseCaches(false);
         c.setInstanceFollowRedirects(false);
         c.setRequestProperty("Accept-Encoding","identity");
-        c.setRequestProperty("User-Agent","FluxBrowser/2.2.5");
+        c.setRequestProperty("User-Agent","FluxBrowser/2.2.6");
         if(start!=0) c.setRequestProperty("Range","bytes="+start+"-");
         int code=c.getResponseCode();
         if(code==200) {

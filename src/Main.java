@@ -1961,7 +1961,7 @@ public class Main extends Activity {
       frame.addView(sample,new FrameLayout.LayoutParams(navigation?dp(56):-1,dp(height),Gravity.CENTER));
       put(option,frame,-1,38);
       gap(option,7);
-      String label=sizeChoice ? (i==0?"Current size":"Match Home") : (i==0?"Rounded":"Squircle");
+      String label=sizeChoice ? (i==0?"Standard":"Compact") : (i==0?"Rounded":"Squircle");
       TextView caption=text((selectedNow ? "✓  " : "")+label,14,true);
       caption.setGravity(Gravity.CENTER);
       option.addView(caption);
@@ -2010,12 +2010,12 @@ public class Main extends Activity {
       slot.setTag("navTouch");
       slot.setSelected(active);
       boolean center = pos == 2;
-      int shape = center || i==9 ? 0 : val("indicator");
-      int height = i==9 ? (val("navSearchSize")==1 ? 32 : 38) : center ? 38 : 32;
-      boolean marked = center || i==9 || active && shape != 3;
-      boolean squareSearch = i == 9 && val("navSearchShape") == 1;
+      boolean actionPill = i == 2 || i == 9;
+      int shape = center || actionPill ? 0 : val("indicator");
+      int height = actionPill ? (val("navSearchSize")==1 ? 32 : 38) : center ? 38 : 32;
+      boolean marked = center || actionPill || active && shape != 3;
       View indicator = new View(this);
-      indicator.setBackground(i==9 ? searchSurface(center ? centerPill : selectedPill,squareSearch,height)
+      indicator.setBackground(actionPill ? addressSurface(center ? centerPill : selectedPill,height)
           : pill(center ? centerPill : shape == 2 ? accent : selectedPill,center ? 13 : 26));
       indicator.setAlpha(marked ? 1f : 0f);
       tile.addView(
@@ -2030,11 +2030,11 @@ public class Main extends Activity {
       ImageView img =
           glyph(
               (active && iconId("filled_" + symbols[i]) != 0 ? "filled_" : "") + symbols[i],
-              center ? centerIcon : i==9 ? selectedIcon : active ? (shape < 2 ? selectedIcon : accent) : muted,
+              center ? centerIcon : actionPill ? selectedIcon : active ? (shape < 2 ? selectedIcon : accent) : muted,
               26);
       tile.addView(img, new FrameLayout.LayoutParams(dp(27), dp(27), Gravity.CENTER));
       int activeTint = center ? centerIcon : shape < 2 ? selectedIcon : accent;
-      int restingTint = center ? centerIcon : i==9 ? selectedIcon : muted;
+      int restingTint = center ? centerIcon : actionPill ? selectedIcon : muted;
       if (animateChoice)
         BrowserMotion.indicator(this,indicator,img,symbols[i],true,restingTint,activeTint);
       if (i == WebDestination.AI || i == WebDestination.GEMINI) {
@@ -2379,20 +2379,27 @@ public class Main extends Activity {
     }
   }
 
+  final BrowserMotion.Badges shortcutBadges = new BrowserMotion.Badges();
+
+  @Override protected void onRestart() {
+    super.onRestart();
+    shortcutBadges.shuffle();
+  }
+
   void shortcut(LinearLayout parent, String icon, String label, boolean primary, Runnable job) {
     LinearLayout b = box(true);
-    boolean leading = "AI Mode".equals(label) || "Incognito".equals(label);
-    b.setGravity(leading ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
-    if (leading) b.setPaddingRelative(dp(7), 0, dp(9), 0);
+    b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+    b.setPaddingRelative(dp(7), 0, dp(9), 0);
     b.setMinimumHeight(dp(num("actionH", 50)));
     b.setBackground(pill(primary ? selected : card, 24));
     ImageView mark = glyph(icon, primary ? on : fg, 20);
-    BrowserMotion.badge(this, mark, primary ? accent : selected, primary);
+    shortcutBadges.bind(this, mark, label, primary ? accent : selected);
+    pad(mark, 8, 8);
     put(b, mark, 36, 36);
     gap(b, 8);
     TextView name = line(label, 14);
     name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-    if (leading) grow(b, name); else b.addView(name);
+    grow(b, name);
     b.setTag(label);
     tap(b, job);
     BrowserMotion.press(this,b,mark);
@@ -3214,7 +3221,7 @@ public class Main extends Activity {
     }
 
     int arrange(int width, boolean layout) {
-      int y = 0, g = dp(num("topicGap", 6)), count = getChildCount();
+      int y = 0, g = dp(num("topicGap", 2)), count = getChildCount();
       for (int i = 0; i < count; ) {
         int end = i, used = 0, height = 0;
         while (end < count) {
@@ -3236,6 +3243,7 @@ public class Main extends Activity {
             int add = extra / (end - j);
             extra -= add;
             int w = v.getMeasuredWidth() + add;
+            BrowserMotion.edges(Main.this,v,j==i,j==end-1,num("topicCorner",22));
             v.layout(x, y, x + w, y + height);
             x += w + g;
           }
@@ -3355,7 +3363,7 @@ public class Main extends Activity {
 
 
   void topicBar(LinearLayout p, LinearLayout stories) {
-    int style = val("topicLayout"), spacing = num("topicGap", 6);
+    int style = val("topicLayout"), spacing = num("topicGap", 2);
     ArrayList<TextView> chips = new ArrayList<>();
     ArrayList<Integer> ids = new ArrayList<>();
     List<String> extras = extraPills();
@@ -3446,6 +3454,7 @@ public class Main extends Activity {
       Rail rail = new Rail(130 + spacing, true);
       for (TextView t : chips) {
         t.setAutoSizeTextTypeUniformWithConfiguration(9, 13, 1, 2);
+        BrowserMotion.edges(this,t,t==chips.get(0),t==chips.get(chips.size()-1),num("topicCorner",22));
         put(rail.content, t, 130, 40);
         gap(rail.content, spacing);
       }
@@ -3463,6 +3472,7 @@ public class Main extends Activity {
         both.addView(row, -2, -2);
         for (int i = j; i < chips.size(); i += rows) {
           if (i != j) gap(row, spacing);
+          BrowserMotion.edges(this,chips.get(i),i==j,i+rows>=chips.size(),num("topicCorner",22));
           row.addView(chips.get(i), -2, -2);
         }
       }
@@ -3592,6 +3602,7 @@ public class Main extends Activity {
       chip.setSelected(i == selectedTopic);
       chip.setTextColor(i == selectedTopic ? on : fg);
       chip.setBackground(pill(i == selectedTopic ? accent : card, 24));
+      BrowserMotion.edges(this,chip,i==0,i==watchTopics.length-1,24);
       chips.add(chip);
       tap(
           chip,
@@ -3603,13 +3614,13 @@ public class Main extends Activity {
               boolean active = j == id;
               other.setSelected(active);
               other.setTextColor(active ? on : fg);
-              other.setBackground(pill(active ? accent : card, 24));
+              ((GradientDrawable)other.getBackground()).setColor(active ? accent : card);
             }
             watchFeed(articles, false);
             enter(articles, 5, 0);
           });
       row.addView(chip);
-      if (i + 1 < watchTopics.length) gap(row, 7);
+      if (i + 1 < watchTopics.length) gap(row, 2);
     }
     put(p, sc, -1, -2);
     gap(p, 12);
@@ -6511,15 +6522,15 @@ public class Main extends Activity {
           null,
           () -> arrange("shortcutPillOrder", homePillNames));
     } else if (studioPage == 4) {
-      p.addView(text("Navigation search shape also applies to the web address bar and search input.",14,false));
+      p.addView(text("Shape and size apply to New tab (+) and Search in the bottom bar. Shape also applies to the web address bar.",14,false));
       boolean searchAssigned=false;
       for(int slot=0;slot<5;slot++) if(navId(slot)==9) searchAssigned=true;
       if(!searchAssigned) {
         p.addView(text("To show Search in the navigation bar, choose a button below and assign Search to it.",14,false));
         gap(p,6);
       }
-      shapeChoice(p,"Navigation search shape","navSearchShape",true);
-      shapeChoice(p,"Navigation search size","navSearchSize",true);
+      shapeChoice(p,"New tab and Search shape","navSearchShape",true);
+      shapeChoice(p,"New tab and Search size","navSearchSize",true);
       setting(p, "Website colors", "siteColors", false);
       setting(p, "Floating bar", "float", false);
       setting(p, "Show labels", "labels", !floating);
@@ -6593,7 +6604,7 @@ public class Main extends Activity {
       item(p, "add", "Teams & keywords", "Add more Discover pills", this::managePills);
       setting(p, "Topic icons", "topicIcons", false);
       opt(p, "Pill animation", "chipMotion", "Scale", "Fade", "Spring", "Off");
-      slider(p, "Pill spacing", "topicGap", 2, 16, 6, " dp");
+      slider(p, "Pill spacing", "topicGap", 2, 16, 2, " dp");
       slider(p, "Pill corners", "topicCorner", 0, 24, 22, " dp");
       slider(p, "Headline size", "headline", 15, 25, 20, " sp");
       slider(p, "Image corners", "newsCorner", 0, 36, 20, " dp");
@@ -9599,6 +9610,8 @@ public class Main extends Activity {
     gap(p, 18);
     p.addView(text("What’s new", 22, true));
     gap(p, 10);
+    item(p,"palette","2.2.6   •   Shortcuts and filters",
+        "Discover and Watch use connected filters. Shortcut badges sit at the start and shuffle shapes when you reopen Flux. New tab now uses your chosen navigation shape and size.",null);
     item(p,"flux_menu","2.2.5   •   Menu and search",
         "Menu now opens in its own navigation tab. The floating address bar follows your search shape. AI Mode has a new search icon and both Home shortcuts align to the start.",null);
     item(p,"palette","2.2.4   •   Home and tabs",
@@ -10429,8 +10442,14 @@ public class Main extends Activity {
       LinearLayout mid = (LinearLayout) root.getChildAt(1);
       TextView a = (TextView) mid.getChildAt(0), b = (TextView) mid.getChildAt(1);
       Match m = table == null ? null : table.featured();
-      bindCrest((ImageView) root.getChildAt(0), m == null ? s.id : m.homeId);
-      bindCrest((ImageView) root.getChildAt(2), m == null ? null : m.awayId);
+      FrameLayout pair = (FrameLayout) root.getChildAt(0);
+      ImageView home = (ImageView) pair.getChildAt(0), away = (ImageView) pair.getChildAt(1);
+      bindCrest(home, m == null ? s.id : m.homeId);
+      bindCrest(away, m == null ? null : m.awayId);
+      int size = dp(m == null ? 22 : 17);
+      home.setLayoutParams(new FrameLayout.LayoutParams(size, size,
+          m == null ? Gravity.CENTER : Gravity.START | Gravity.TOP));
+      away.setVisibility(m == null ? View.GONE : View.VISIBLE);
       boolean live = m != null && m.live(),
           old = table != null && (table.partial || !table.fresh());
       String title = m == null ? s.name : m.shortName;
@@ -10466,19 +10485,22 @@ public class Main extends Activity {
     Side s = primaryClub();
     LinearLayout pill = box(true);
     pill.setTag("matchPill");
-    pill.setMinimumHeight(dp(num("actionH", 44)));
-    pill.setGravity(Gravity.CENTER);
-    pad(pill, 8, 3);
+    pill.setMinimumHeight(dp(num("actionH", 50)));
+    pill.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+    pill.setPaddingRelative(dp(7),0,dp(9),0);
     pill.setBackground(pill(card, 26));
-    put(pill, crest(null), 26, 26);
+    FrameLayout pair = new FrameLayout(this);
+    shortcutBadges.bind(this, pair, "Matches", selected);
+    pad(pair,5,5);
+    pair.addView(crest(null));
+    pair.addView(crest(null), new FrameLayout.LayoutParams(dp(17),dp(17),Gravity.BOTTOM | Gravity.END));
+    put(pill, pair, 36, 36);
+    gap(pill,8);
     LinearLayout center = box(false);
-    center.setGravity(Gravity.CENTER);
-    pad(center, 2, 0);
     grow(pill, center);
-    put(pill, crest(null), 26, 26);
     for (int i = 0; i < 2; i++) {
       TextView t = line("", i == 0 ? 14 : 11);
-      t.setGravity(Gravity.CENTER);
+      t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
       t.setTypeface(Typeface.DEFAULT_BOLD);
       t.setIncludeFontPadding(false);
       t.setAutoSizeTextTypeUniformWithConfiguration(
@@ -10487,6 +10509,7 @@ public class Main extends Activity {
     }
     grow(row, pill);
     tap(pill, () -> openFootball(s));
+    BrowserMotion.press(this,pill,pair);
     pill.setOnLongClickListener(
         v -> {
           manageTeams();
